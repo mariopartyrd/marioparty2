@@ -2,12 +2,8 @@
 #define _COMMON_STRUCTS_H_
 
 #include "ultra64.h"
-
-typedef struct Vec{
-    f32 x;
-    f32 y;
-    f32 z;
-} Vec;
+#include "game/object.h"
+#include "game/math.h"
 
 typedef struct unkfunc_8001AFD8 {
     s16 unk0;
@@ -29,10 +25,10 @@ typedef struct UnkEep {
     u16 unk8;
 } UnkEep;
 
-typedef struct board_overlay_entrypoint {
-    s16 index;
-    void (*fn)();
-} board_overlay_entrypoint;
+typedef struct OvlEntrypoint {
+/* 0x00 */ s16 index;
+/* 0x04 */ void (*fn)(void);
+} OvlEntrypoint; //sizeof 0x08
 
 typedef struct GW_SYSTEM {
     /* 0x00 - 800F93A8 */ s16 unk_00;
@@ -51,6 +47,65 @@ typedef struct GW_SYSTEM {
     /* 0x25 - 800F93CD */ s8 unk_25;
     /* 0x26 - 800F93CE */ char unk_26[2];
 } GW_SYSTEM; //sizeof 0x28?
+
+// typedef struct omObjData {
+// /* 0x00 */ u16 stat;
+// /* 0x02 */ s16 next_idx_alloc;
+// /* 0x04 */ s16 prio;
+// /* 0x06 */ s16 prev;
+// /* 0x08 */ s16 next;
+// /* 0x0A */ s16 next_idx;
+// /* 0x0C */ s16 group;
+// /* 0x0E */ s16 group_idx;
+// /* 0x10 */ s32 unk_10;
+// /* 0x14 */ void* func_ptr;
+// /* 0x18 */ Vec trans;
+// /* 0x24 */ Vec rot;
+// /* 0x30 */ Vec scale;
+// /* 0x3C */ u16 mdlcnt;
+// // /* 0x3E */ char unk_3E[2];
+// /* 0x40 */ s16* model;
+// /* 0x44 */ u16 mtncnt;
+// // /* 0x46 */ char unk_46[2];
+// /* 0x48 */ s16* motion;
+// /* 0x4C */ u8 work[4];
+// /* 0x50 */ void* unk_50;
+// } omObjData; //sizeof 0x54
+
+// typedef struct Object_s {
+// /* 0x00 */ struct Object_s *prev;
+// /* 0x04 */ struct Object_s *next;
+// /* 0x08 */ u8 unk8;
+// /* 0x09 */ s8 unk9;
+// /* 0x0A */ u16 flags;
+// /* 0x0C */ Vec coords;
+// // Three Vec groups (Scale?, Rotation?, Position?)
+// /* 0x18 */ Vec rot;
+// /* 0x24 */ Vec scale;
+// /* 0x30 */ Vec velocity;
+// /* 0x3C */ omObjData* omObj1;
+// /* 0x40 */ omObjData* omObj2;
+// /* 0x44 */ s16 unk44;
+// /* 0x46 */ s16 unk46;
+// } Object; //sizeof 0x48
+
+// typedef struct UnkBoard2 {
+// /* 0x00 */ s16 unk_00;
+// /* 0x04 */ Object* obj;
+// } UnkBoard2;
+
+// typedef struct UnkEA790Struct {
+//     /* 0x00 */ s16 unk_00;
+//     /* 0x02 */ s16 unk_02;
+//     /* 0x04 */ UnkBoard2** unk_04;
+//     /* 0x08 */ Process* proc;
+//     /* 0x0C */ s16 unk_0C;
+//     /* 0x0E */ s16 unkE;                            /* inferred */
+//     /* 0x10 */ OSMesgQueue unk10;                   /* inferred */
+//     /* 0x28 */ void* unk28;                         /* inferred */
+//     /* 0x2C */ char pad2C[0x3C];                    /* maybe part of unk28[0x10]? */
+//     /* 0x68 */ GW_PLAYER* player;
+// } UnkEA790Struct;                                   /* size = 0x6C */
 
 typedef struct omOvlHisData { //Object Manager History Data
 /* 0x00 */ s32 overlayID;
@@ -80,7 +135,7 @@ typedef struct GW_PLAYER {
 /* 0x1B */ s8 player_space_color; //(color for minigame dividing)
 /* 0x1C */ char unk_1C[4];
 /* 0x20 */ void* unk_20;
-/* 0x24 */ void* unk_24;
+/* 0x24 */ Object* player_obj;
 /* 0x28 */ s16 coins_total;
 /* 0x2A */ s16 coins_max; //used for coin star
 /* 0x2C */ u8 happening_spaces_landed_on;
@@ -93,30 +148,6 @@ typedef struct GW_PLAYER {
 /* 0x33 */ u8 bank_spaces_landed_on;
 } GW_PLAYER __attribute__((aligned(4))); //sizeof 0x34
 //P1 800FD2C0, P2 800FD2F4, P3 800FD328, P4 800FD35C
-
-typedef struct omObjData {
-/* 0x00 */ u16 stat;
-/* 0x02 */ s16 next_idx_alloc;
-/* 0x04 */ s16 prio;
-/* 0x06 */ s16 prev;
-/* 0x08 */ s16 next;
-/* 0x0A */ s16 next_idx;
-/* 0x0C */ s16 group;
-/* 0x0E */ s16 group_idx;
-/* 0x10 */ s32 unk_10;
-/* 0x14 */ void* func_ptr;
-/* 0x18 */ Vec trans;
-/* 0x24 */ Vec rot;
-/* 0x30 */ Vec scale;
-/* 0x3C */ u16 mdlcnt;
-// /* 0x3E */ char unk_3E[2];
-/* 0x40 */ s16* model;
-/* 0x44 */ u16 mtncnt;
-// /* 0x46 */ char unk_46[2];
-/* 0x48 */ s16* motion;
-/* 0x4C */ u8 work[4];
-/* 0x50 */ void* unk_50;
-} omObjData; //sizeof 0x54
 
 typedef struct SpriteStuff {
     /* 0x00 */ s8 unk_00;

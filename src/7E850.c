@@ -46,7 +46,7 @@ INCLUDE_ASM("asm/nonmatchings/7E850", func_8007E224_7EE24);
 
 INCLUDE_ASM("asm/nonmatchings/7E850", func_8007E260_7EE60);
 
-INCLUDE_ASM("asm/nonmatchings/7E850", func_8007E2A0_7EEA0);
+INCLUDE_ASM("asm/nonmatchings/7E850", InitScheduler);
 
 INCLUDE_ASM("asm/nonmatchings/7E850", func_8007E4D4_7F0D4);
 
@@ -60,7 +60,7 @@ INCLUDE_ASM("asm/nonmatchings/7E850", func_8007E754_7F354);
 
 INCLUDE_ASM("asm/nonmatchings/7E850", func_8007E8D4_7F4D4);
 
-INCLUDE_ASM("asm/nonmatchings/7E850", func_8007EA50_7F650);
+INCLUDE_ASM("asm/nonmatchings/7E850", InitSI);
 
 INCLUDE_ASM("asm/nonmatchings/7E850", func_8007EAF4_7F6F4);
 

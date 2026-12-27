@@ -25,7 +25,7 @@ INCLUDE_ASM("asm/nonmatchings/169B0", func_8001679C_1739C);
 
 INCLUDE_ASM("asm/nonmatchings/169B0", func_80016840_17440);
 
-INCLUDE_ASM("asm/nonmatchings/169B0", func_800169AC_175AC);
+INCLUDE_ASM("asm/nonmatchings/169B0", InitController);
 
 INCLUDE_ASM("asm/nonmatchings/169B0", func_80016A44_17644);
 

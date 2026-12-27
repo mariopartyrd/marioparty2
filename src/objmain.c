@@ -66,7 +66,7 @@ INCLUDE_ASM("asm/nonmatchings/objmain", omDestroyPrcObj);
 
 INCLUDE_ASM("asm/nonmatchings/objmain", omPrcSetDestructor);
 
-s32 omOvlCallEx(s32 overlayID, s16 event, s16 stat) {
+s32 omOvlCallEx(s32 overlayID, s16 event, u16 stat) {
     omOvlHisData* history;
     s32 result;
 

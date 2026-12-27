@@ -58,7 +58,7 @@ extern s16 D_800F9D24_FA924[];
 extern s16 D_800FD7FE;
 void func_80029714_2A314(s16, f32, f32, f32);              /* extern */
 void func_8002979C_2A39C(s16, f32, f32, f32);              /* extern */
-void func_800297E8_2A3E8(s16, f32, f32, f32);                /* extern */
+void Hu3DModelScaleSet(s16, f32, f32, f32);                /* extern */
 void func_800298A4_2A4A4(s16, s32, s32);                   /* extern */
 void func_80029B80_2A780(s16, s16);                    /* extern */
 void func_8008F624_90224(s32, s32, s32);                     /* extern */
@@ -94,8 +94,8 @@ void func_8001A6BC_1B2BC(u16, u8);
 void espPosSet(u16, s16, s16);
 void func_8001A91C_1B51C(u16, f32, f32);
 void func_80103594_D6584_Debug(omObjData* arg0);
-void func_80079E60_7AA60(void);
-void func_80102DEC_D5DDC_Debug(void);
+void func_80079E60_7AA60(omObjData* arg0);
+void func_80102DEC_D5DDC_Debug(omObjData* arg0);
 s32 HuGetPadInserted(s16);
 void func_80105A2C_D8A1C_Debug(s32);
 void func_80105BDC_D8BCC_Debug(void);
@@ -323,7 +323,7 @@ void func_80103594_D6584_Debug(omObjData* arg0) {
     }
 
     func_80105BDC_D8BCC_Debug();
-    arg0->func_ptr = &func_80103838_D6828_Debug;
+    arg0->func = &func_80103838_D6828_Debug;
 }
 
 #ifdef NON_MATCHING
@@ -363,7 +363,7 @@ void func_80103838_D6828_Debug(omObjData* arg0) {
                     omAddObj(2, 0U, 0U, -1, &func_80104FA4_D7F94_Debug);
                     D_801069D8_D99C8_Debug = 1;
                     espDispOff(D_80107406_DA3F6_Debug);
-                    arg0->func_ptr = &func_80104ADC_D7ACC_Debug;
+                    arg0->func = &func_80104ADC_D7ACC_Debug;
                     func_80105964_D8954_Debug(1);
                 }
             } else {
@@ -390,7 +390,7 @@ void func_80103838_D6828_Debug(omObjData* arg0) {
                             D_801072B2_DA2A2_Debug = 0;
                             D_801072B4_DA2A4_Debug = 0;
                             D_801072B6_DA2A6_Debug = 0;
-                            arg0->func_ptr = &func_80103E50_D6E40_Debug;
+                            arg0->func = &func_80103E50_D6E40_Debug;
                         }
                         else if (D_8010163C_10223C[i] & 0x10) {
                             if (++D_800CD40E >= 3U) {
@@ -399,7 +399,7 @@ void func_80103838_D6828_Debug(omObjData* arg0) {
                         } else {
                             if (D_80107470_DA460_Debug[i] & 0x20) {
                                 espDispOff(D_80107406_DA3F6_Debug);
-                                arg0->func_ptr = &func_80103C4C_D6C3C_Debug;
+                                arg0->func = &func_80103C4C_D6C3C_Debug;
                             }
                         }
                     }
@@ -429,7 +429,7 @@ void func_80103C4C_D6C3C_Debug(omObjData* arg0) {
         
         if (D_80107470_DA460_Debug[i] & 0x20) {
             espDispOn(D_80107406_DA3F6_Debug);
-            arg0->func_ptr = &func_80103838_D6828_Debug;
+            arg0->func = &func_80103838_D6828_Debug;
             continue;
         }
         
@@ -444,7 +444,7 @@ void func_80103C4C_D6C3C_Debug(omObjData* arg0) {
                 debug_gPlayers[i] = gPlayers[i];
             }
             func_80105BDC_D8BCC_Debug();
-            arg0->func_ptr = &func_80103838_D6828_Debug;
+            arg0->func = &func_80103838_D6828_Debug;
         }
     }
 }
@@ -519,7 +519,7 @@ void func_80104ADC_D7ACC_Debug(void) {
 }
 
 void func_80104FA4_D7F94_Debug(omObjData* obj) {
-    obj->func_ptr = func_80104FB4_D7FA4_Debug;
+    obj->func = func_80104FB4_D7FA4_Debug;
 }
 
 //used after minigame is selected, character select is on screen
@@ -620,7 +620,7 @@ void func_80104FB4_D7FA4_Debug(omObjData * obj) {
                 } else {
                     func_800298A4_2A4A4(D_801073C6_DA3B6_Debug[gPlayers[i].character], 4, 0);
                     func_80029714_2A314(D_801073C6_DA3B6_Debug[gPlayers[i].character], (f32)(i * 0x1A4) - 650.0f, -120.0f, 0.0f);
-                    func_800297E8_2A3E8(D_801073C6_DA3B6_Debug[gPlayers[i].character], 2.0f, 2.0f, 2.0f);
+                    Hu3DModelScaleSet(D_801073C6_DA3B6_Debug[gPlayers[i].character], 2.0f, 2.0f, 2.0f);
                     if (D_801073BC_DA3AC_Debug[i] == 1) {
                         D_80107460_DA450_Debug[i] = 0.0f;
                     }

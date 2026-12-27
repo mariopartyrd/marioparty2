@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("asm/nonmatchings/437E0", func_80042BE0_437E0);
+INCLUDE_ASM("asm/nonmatchings/437E0", MBVecAngleGet);
 
 INCLUDE_ASM("asm/nonmatchings/437E0", func_80042D38_43938);
 

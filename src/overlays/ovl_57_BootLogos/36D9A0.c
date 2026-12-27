@@ -1,4 +1,5 @@
 #include "common.h"
+#include "game/board.h"
 
 void func_80066F6C_67B6C(void*, s16);
 extern s16 D_800CD414_CE014;
@@ -6,7 +7,7 @@ extern s16 D_800CD414_CE014;
 void func_8010290C_36DAAC_BootLogos(void);
 void func_8010292C_36DACC_BootLogos(void);
 
-static board_overlay_entrypoint D_80102D30_36DED0_BootLogos[] = {
+static OvlEntrypoint D_80102D30_36DED0_BootLogos[] = {
     {0, &func_8010290C_36DAAC_BootLogos},
     {1, &func_8010292C_36DACC_BootLogos},
     {-1, 0},

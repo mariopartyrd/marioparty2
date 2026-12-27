@@ -55,7 +55,7 @@ INCLUDE_ASM("asm/nonmatchings/84FF0", func_800882BC_88EBC);
 
 INCLUDE_ASM("asm/nonmatchings/84FF0", func_8008830C_88F0C);
 
-INCLUDE_ASM("asm/nonmatchings/84FF0", func_80088350_88F50);
+INCLUDE_ASM("asm/nonmatchings/84FF0", InitVibrator);
 
 INCLUDE_ASM("asm/nonmatchings/84FF0", func_800883B8_88FB8);
 

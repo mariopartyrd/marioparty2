@@ -36,7 +36,7 @@ void HuMemMemoryFreePerm(void *ptr)
  */
 void* HuMemMemoryReallocPerm(void *mem, u32 new_size)
 {
-    return (void *)HuMemMemoryRealloc(perm_heap_addr, mem, new_size);
+    return HuMemMemoryRealloc(perm_heap_addr, mem, new_size);
 }
 
 /*

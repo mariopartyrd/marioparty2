@@ -7,7 +7,7 @@ extern OSMesgQueue D_801027C0_1033C0;
 extern void* D_800F92F8_F9EF8;
 extern void* D_800E2868_E3468;
 
-void func_8007C370_7CF70(void) {
+void dmaInit(void) {
     osCreatePiManager(OS_PRIORITY_PIMGR, &D_801027C0_1033C0, &D_800F92F8_F9EF8, 0x2A);
     D_800FA190_FAD90 = osCartRomInit();
     osCreateMesgQueue(&D_800E2850_E3450, &D_800E2868_E3468, 0xA);

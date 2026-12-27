@@ -3,10 +3,10 @@
 void func_80020070_20C70(s32);
 void func_80068410_69010(void);
 void func_80102950_36DAF0_BootLogos(omObjData* arg0);
-void func_80102A6C_36DC0C_BootLogos(void);
-void func_80102AD8_36DC78_BootLogos(void);
+void func_80102A6C_36DC0C_BootLogos(omObjData* arg0);
+void func_80102AD8_36DC78_BootLogos(omObjData* arg0);
 void func_8008F624_90224(s32, s32, s32);
-void func_80102A04_36DBA4_BootLogos(void);
+void func_80102A04_36DBA4_BootLogos(omObjData* arg0);
 s32 HuGetPadInserted(s32);
 s32 func_80068448_69048(void);
 void SprAnimKill(s16);
@@ -56,16 +56,16 @@ void func_80102950_36DAF0_BootLogos(omObjData* arg0) {
     if (((D_801011FC_101DFC != 0) || (D_80102D54_36DEF4_BootLogos != 0)) && (func_8008F618_90218() == 0)) {
         func_8008F624_90224(0, 0, 0);
         InitFadeOut(0, 9);
-        arg0->func_ptr = &func_80102A04_36DBA4_BootLogos;
+        arg0->func = &func_80102A04_36DBA4_BootLogos;
         if ((D_801011FC_101DFC != 0) && (func_8008F618_90218() == 0)) {
             func_8008F624_90224(0, 0, 0);
             InitFadeOut(0, 9);
-            arg0->func_ptr = &func_80102A04_36DBA4_BootLogos;
+            arg0->func = &func_80102A04_36DBA4_BootLogos;
         }
     }
 }
 
-void func_80102A04_36DBA4_BootLogos(void) {
+void func_80102A04_36DBA4_BootLogos(omObjData* arg0) {
     if (func_8008F618_90218() == 0) {
         if (D_80102D50_36DEF0_BootLogos != 0) {
             omOvlGotoEx(0x62, 1, 0x193);
@@ -76,7 +76,7 @@ void func_80102A04_36DBA4_BootLogos(void) {
     }
 }
 
-void func_80102A6C_36DC0C_BootLogos(void) {
+void func_80102A6C_36DC0C_BootLogos(omObjData* arg0) {
     s32 temp_v0;
 
     if (func_8008F618_90218() == 0) {
@@ -87,7 +87,7 @@ void func_80102A6C_36DC0C_BootLogos(void) {
     }
 }
 
-void func_80102AD8_36DC78_BootLogos(void) {
+void func_80102AD8_36DC78_BootLogos(omObjData* arg0) {
     s16 temp_v0;
     u16 temp_s0;
 

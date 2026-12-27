@@ -9,9 +9,9 @@ void func_80104278_4106D8_Results(void);
 void func_8010492C_410D8C_Results(void);
 void func_80104B90_410FF0_Results(void);
 void func_80104D3C_41119C_Results(void);
-void func_801028A0_40ED00_Results(void);
+void func_801028A0_40ED00_Results(omObjData* arg0);
 void func_80103DB4_410214_Results(void);
-void func_801041C8_410628_Results(void);
+void func_801041C8_410628_Results(omObjData* arg0);
 
 void func_80102800_40EC60_Results(void) {
     omInitObjMan(0x14, 0x14);
@@ -25,7 +25,7 @@ void func_80102800_40EC60_Results(void) {
     omAddObj(5, 0U, 0U, -1, &func_801028A0_40ED00_Results);
 }
 
-void func_801028A0_40ED00_Results(void) {
+void func_801028A0_40ED00_Results(omObjData* arg0) {
     s8 i;
 
     if (D_801076A2_413B02_Results != 1) {

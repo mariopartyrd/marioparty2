@@ -6,6 +6,8 @@ COMPARE      ?= 1
 NON_MATCHING ?= 0
 CHECK        ?= 1
 VERBOSE      ?= 0
+QUIET        ?= 0
+MOD 		 ?= 0
 
 # Patches
 # PATCHES_ASFLAGS := --defsym MP_SAVETYPE_PATCH=1
@@ -24,6 +26,29 @@ ifeq ($(VERBOSE),0)
 V := @
 endif
 
+# Progress-message suppression. tools/build.sh passes QUIET=1
+ifeq ($(QUIET),1)
+ECHO := @true                  # swallow the progress message text
+SPLAT_REDIRECT := > /dev/null  # splat logs progress to stdout, warn/error to stderr
+STRIP_NOP_FLAGS := --quiet
+else
+ECHO := @
+endif
+
+ifeq ($(OS),Windows_NT)
+  DETECTED_OS=windows
+else
+  UNAME_S := $(shell uname -s)
+  ifeq ($(UNAME_S),Linux)
+    DETECTED_OS=linux
+  endif
+  ifeq ($(UNAME_S),Darwin)
+    DETECTED_OS=macos
+    MAKE=gmake
+    CPPFLAGS += -xc++
+  endif
+endif
+
 
 ### Output ###
 
@@ -36,10 +61,14 @@ LD_MAP    := $(BUILD_DIR)/$(TARGET).map
 
 ### Tools ###
 
-PYTHON     := venv/bin/python3
-N64CKSUM   := $(PYTHON) tools/n64cksum.py
-SPLAT_YAML := marioparty2.yaml
-SPLAT      := splat split $(SPLAT_YAML)
+PYTHON		:= venv/bin/python3  # Ensure we're using the Python from the virtual environment
+N64CKSUM	:= $(PYTHON) tools/n64cksum.py
+SPLAT_YAML	:= marioparty2.yaml
+MOD_YAML	:= marioparty2_mod.yaml
+SPLAT	:= $(PYTHON) -m splat split $(SPLAT_YAML)  # Use splat from the virtual environment
+MOD_SPLAT	:= $(PYTHON) -m splat split $(MOD_YAML)  # Use splat from the virtual environment
+MOD_LINKER_INJECT := $(PYTHON) ./tools/append_mod_to_linker_script.py
+MOD_OVL_TABLE_INJECT := $(PYTHON) ./tools/gen_new_overlay_table_file.py
 EMULATOR   := mupen64plus
 DIFF       := diff
 
@@ -49,7 +78,8 @@ LD       := $(CROSS)ld
 OBJCOPY  := $(CROSS)objcopy
 STRIP    := $(CROSS)strip
 
-CC       := tools/gcc_2.7.2/gcc
+CC       := tools/gcc_2.7.2/$(DETECTED_OS)/gcc
+IDO_CC   := tools/ido_recomp/$(DETECTED_OS)/5.3/cc
 CC_HOST  := gcc
 CPP      := cpp -P
 
@@ -63,21 +93,29 @@ PRINT := printf '
  ENDBLUE   := $(ENDCOLOR)
  YELLOW    := \033[0;33m
  ENDYELLOW := $(ENDCOLOR)
+ PURPLE    := \033[0;35m
+ ENDPURPLE := $(ENDCOLOR)
 ENDLINE := \n'
 
 ### Compiler Options ###
 
-ASFLAGS      := -G 0 -I include -mips3 -mabi=32
-NOP_FIX 	 :=
-CFLAGS       := -O1 -G0 -mips3 -mgp32 -mfp32 $(NOP_FIX)
+ASFLAGS        := -G 0 -I include -mips3 -mabi=32
+CFLAGS         := -G0 -mips3 -mgp32 -mfp32 -D_LANGUAGE_C -DOLD_GCC -Wa,--force-n64align
 CPPFLAGS     := -I include -I $(BUILD_DIR)/include -I src -DF3DEX_GBI_2 -D_LANGUAGE_C
-LDFLAGS      := -T undefined_syms.txt -T undefined_funcs.txt -T undefined_funcs_auto.txt -T undefined_syms_auto.txt -T $(LD_SCRIPT) -Map $(LD_MAP) --no-check-sections
-CFLAGS_CHECK := -fsyntax-only -fsigned-char -nostdinc -fno-builtin -D CC_CHECK\
-                -std=gnu90 -Wall -Wextra -Wno-format-security -Wno-unused-parameter -Wno-pointer-to-int-cast -Wno-int-to-pointer-cast
+LDFLAGS        := -T undefined_syms.txt -T undefined_funcs_auto.txt -T undefined_syms_auto.txt -T $(LD_SCRIPT) -Map $(LD_MAP) --no-check-sections
+CHECK_WARNINGS := -Wall -Wextra -Wunused-but-set-variable -Wno-format-security -Wno-unused-parameter -Wno-sign-compare -Wno-unused-variable -Wno-pointer-to-int-cast -Wno-int-to-pointer-cast -Wuseless-cast -m32
+CFLAGS_CHECK   := -fcommon -fsyntax-only -fsigned-char -nostdinc -fno-builtin -D CC_CHECK -D _LANGUAGE_C -std=gnu90 $(CHECK_WARNINGS)
 
 ifneq ($(CHECK),1)
 CFLAGS_CHECK += -w
 endif
+
+ifeq ($(MOD),1)
+CFLAGS += -DMOD
+CPPFLAGS += -DMOD
+endif
+
+OPTFLAGS := -O1
 
 ### Sources ###
 
@@ -87,11 +125,11 @@ DEPENDS := $(OBJECTS:=.d)
 
 ### Targets ###
 
-build/src/overlays/ovl_00_Debug/D57F0.c : NOP_FIX = -Wa,--vr4300mul-off
+#build/src/libhmath/%.o build/src/libm/%.o: CFLAGS := -O2 -G0 -mips3 -mgp32 -mfp32 -ffast-math -Wa,--force-n64align
 
 #build/src/libultra/os/%.o: CFLAGS := -O2 $(CFLAGSCOMMON)
 #build/src/libultra/libc/%.o: CFLAGS := -O2 $(CFLAGSCOMMON)
-#build/src/lib/%.o: CFLAGS := -O2 $(CFLAGSCOMMON)
+# build/src/2.0L/%.o: CFLAGS := -O2 $(CFLAGSCOMMON)
 
 all: $(ROM)
 
@@ -99,7 +137,6 @@ all: $(ROM)
 
 clean:
 	$(V)rm -rf build
-	$(V)rm -rf asm
 
 distclean: clean
 	$(V)rm -rf asm
@@ -110,41 +147,83 @@ distclean: clean
 
 setup: distclean split
 
-split:
-	$(V)$(SPLAT)
+modsetup: distclean modsplit
 
+modsplit:
+	$(V)rm -rf asm
+	$(V)$(MOD_OVL_TABLE_INJECT)
+	$(V)$(MOD_SPLAT)$(SPLAT_REDIRECT)
+	$(V)$(MOD_LINKER_INJECT)
+
+split:
+	$(V)rm -rf asm
+	$(V)$(SPLAT)$(SPLAT_REDIRECT)
+	
 test: $(ROM)
 	$(V)$(EMULATOR) $<
-	
-export VR4300MUL := OFF
-# Compile .c files with kmc gcc (use strip to fix objects so that they can be linked with modern gnu ld) 
-$(BUILD_DIR)/src/%.c.o: src/%.c
+
+NOP_OBJECTS := \
+	build/src/43E90.c.o \
+	build/src/overlays/ovl_00_Debug/D57F0.c.o
+
+NOP_ASM := $(NOP_OBJECTS:.o=.s)
+
+.PRECIOUS: $(NOP_ASM)
+-include $(NOP_ASM:=.d)
+
+# .c -> .s  (plus the nop strip)
+$(NOP_ASM): $(BUILD_DIR)/%.c.s: %.c tools/strip_nop.py
+	$(ECHO)$(PRINT)$(YELLOW)Generating asm: $(ENDYELLOW)$(BLUE)$<$(ENDBLUE)$(ENDLINE)
+	@mkdir -p $(dir $@)
+	@$(CC_HOST) $(CFLAGS_CHECK) $(CPPFLAGS) -MMD -MP -MT $@ -MF $@.d $<
+	$(V)export COMPILER_PATH=tools/gcc_2.7.2/$(DETECTED_OS) && $(CC) $(OPTFLAGS) $(CFLAGS) $(CPPFLAGS) -S $< -o $@
+	$(V)$(PYTHON) tools/strip_nop.py $@ $(STRIP_NOP_FLAGS)
+
+# .s -> .o
+$(NOP_OBJECTS): $(BUILD_DIR)/%.c.o: $(BUILD_DIR)/%.c.s
+	$(ECHO)$(PRINT)$(YELLOW)Assembling: $(ENDYELLOW)$(BLUE)$<$(ENDBLUE)$(ENDLINE)
+	@mkdir -p $(dir $@)
+	$(V)export COMPILER_PATH=tools/gcc_2.7.2/$(DETECTED_OS) && $(CC) $(CFLAGS) $(CPPFLAGS) -c $< -o $@
+	@$(STRIP) $@ -N dummy-symbol-name
+
+# libm uses IDO 5.3.
+IDO_OBJECTS := $(sort $(filter $(BUILD_DIR)/src/libm/%.c.o,$(OBJECTS)))
+
+# Compile selected .c files with IDO 5.3.
+$(IDO_OBJECTS): $(BUILD_DIR)/%.c.o: %.c
 	@$(PRINT)$(GREEN)Compiling C file: $(ENDGREEN)$(BLUE)$<$(ENDBLUE)$(ENDLINE)
+	@mkdir -p $(dir $@)
+	@$(CC_HOST) $(CFLAGS_CHECK) $(CPPFLAGS) -MMD -MP -MT $@ -MF $@.d $<
+	$(V)$(IDO_CC) -O2 -G0 -mips1 -non_shared -Wab,-r4300_mul $(CPPFLAGS) -c -o $@ $<
+
+# Compile .c files with kmc gcc (use strip to fix objects so that they can be linked with modern gnu ld)
+$(BUILD_DIR)/src/%.c.o: src/%.c
+	$(ECHO)$(PRINT)$(GREEN)Compiling C file: $(ENDGREEN)$(BLUE)$<$(ENDBLUE)$(ENDLINE)
 	@mkdir -p $(shell dirname $@)
-	@$(CC_HOST) $(CFLAGS_CHECK) $(CPPFLAGS) -MMD -MP -MT $@ -MF $@.d -I include/ $<
-	$(V)export COMPILER_PATH=tools/gcc_2.7.2 && $(CC) $(CFLAGS) $(CPPFLAGS) -I include/ -c -o $@ $<
+	@$(CC_HOST) $(CFLAGS_CHECK) $(CPPFLAGS) -MMD -MP -MT $@ -MF $@.d $<
+	$(V)export COMPILER_PATH=tools/gcc_2.7.2/$(DETECTED_OS) && $(CC) $(OPTFLAGS) $(CFLAGS) $(CPPFLAGS) -c -o $@ $<
 	@$(STRIP) $@ -N dummy-symbol-name
 
 # Assemble .s files with modern gnu as
 $(BUILD_DIR)/asm/%.s.o: asm/%.s
-	@$(PRINT)$(GREEN)Assembling asm file: $(ENDGREEN)$(BLUE)$<$(ENDBLUE)$(ENDLINE)
+	$(ECHO)$(PRINT)$(GREEN)Assembling asm file: $(ENDGREEN)$(BLUE)$<$(ENDBLUE)$(ENDLINE)
 	@mkdir -p $(shell dirname $@)
 	$(V)$(AS) $(ASFLAGS) -o $@ $<
 
 # Create .o files from .bin files.
 $(BUILD_DIR)/%.bin.o: %.bin
-	@$(PRINT)$(GREEN)Objcopying binary file: $(ENDGREEN)$(BLUE)$<$(ENDBLUE)$(ENDLINE)
+	$(ECHO)$(PRINT)$(GREEN)objcopying binary file: $(ENDGREEN)$(BLUE)$<$(ENDBLUE)$(ENDLINE)
 	@mkdir -p $(shell dirname $@)
 	$(V)$(LD) -r -b binary -o $@ $<
 
 # Link the .o files into the .elf
 $(BUILD_DIR)/$(TARGET).elf: $(OBJECTS)
-	@$(PRINT)$(GREEN)Linking elf file: $(ENDGREEN)$(BLUE)$@$(ENDBLUE)$(ENDLINE)
+	$(ECHO)$(PRINT)$(GREEN)Linking elf file: $(ENDGREEN)$(BLUE)$@$(ENDBLUE)$(ENDLINE)
 	$(V)$(LD) $(LDFLAGS) -o $@
 
 # Convert the .elf to the final rom
 $(ROM): $(BUILD_DIR)/$(TARGET).elf
-	@$(PRINT)$(GREEN)Creating z64: $(ENDGREEN)$(BLUE)$@$(ENDBLUE)$(ENDLINE)
+	$(ECHO)$(PRINT)$(GREEN)Creating z64: $(ENDGREEN)$(BLUE)$@$(ENDBLUE)$(ENDLINE)
 	$(V)$(OBJCOPY) $< $@ -O binary
 	$(V)$(N64CKSUM) $@
 ifeq ($(COMPARE),1)

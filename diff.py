@@ -266,7 +266,6 @@ MISSING_PREREQUISITES = (
 
 try:
     from colorama import Fore, Style, Back  # type: ignore
-    import ansiwrap  # type: ignore
     import watchdog  # type: ignore
 except ModuleNotFoundError as e:
     fail(MISSING_PREREQUISITES.format(e.name))
@@ -579,10 +578,14 @@ def dump_binary() -> Tuple[str, ObjdumpCommand, ObjdumpCommand]:
         (objdump_flags + flags2, myimg, None),
     )
 
+re_ansi_escape = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
+
+def ansi_len(s: str) -> int:
+    return len(re_ansi_escape.sub("", s))
 
 def ansi_ljust(s: str, width: int) -> str:
     """Like s.ljust(width), but accounting for ANSI colors."""
-    needed: int = width - ansiwrap.ansilen(s)
+    needed: int = width - ansi_len(s)
     if needed > 0:
         return s + " " * needed
     else:

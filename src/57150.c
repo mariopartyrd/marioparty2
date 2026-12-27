@@ -6,7 +6,7 @@ INCLUDE_ASM("asm/nonmatchings/57150", func_80056594_57194);
 
 INCLUDE_ASM("asm/nonmatchings/57150", func_8005660C_5720C);
 
-INCLUDE_ASM("asm/nonmatchings/57150", func_80056658_57258);
+INCLUDE_ASM("asm/nonmatchings/57150", MBVecDirGet);
 
 INCLUDE_ASM("asm/nonmatchings/57150", func_80056690_57290);
 

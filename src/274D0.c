@@ -83,7 +83,7 @@ INCLUDE_ASM("asm/nonmatchings/274D0", func_80029760_2A360);
 
 INCLUDE_ASM("asm/nonmatchings/274D0", func_8002979C_2A39C);
 
-INCLUDE_ASM("asm/nonmatchings/274D0", func_800297E8_2A3E8);
+INCLUDE_ASM("asm/nonmatchings/274D0", Hu3DModelScaleSet);
 
 INCLUDE_ASM("asm/nonmatchings/274D0", func_80029834_2A434);
 

@@ -289,6 +289,7 @@ segments:
       - [0xB1BC0, c]
       - [0xB1CE0, c]
       - [0xB1DB0, c]
+      - [0xB1E20, c]
       - [0xB2020, c]
       - [0xB2310, c]
       - [0xB2410, c]
@@ -1851,4 +1852,6 @@ segments:
       - [0x417E10, data]
       - {0x418A50, type: bss, vram: 0x80105AC0, name: ovl_72_bss}
   - [0x418A50, bin] #has code?
+  - [0x41DD30, bin, mainfs]
+  - [0x1142DD0, bin, strings_japanese]
   - [0x2000000]

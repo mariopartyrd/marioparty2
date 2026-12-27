@@ -50,7 +50,7 @@ INCLUDE_ASM("asm/nonmatchings/51630", func_800517C0_523C0);
 
 INCLUDE_ASM("asm/nonmatchings/51630", func_800517F8_523F8);
 
-INCLUDE_ASM("asm/nonmatchings/51630", func_80051810_52410);
+INCLUDE_ASM("asm/nonmatchings/51630", MBBackMdlScaleGet);
 
 INCLUDE_ASM("asm/nonmatchings/51630", func_80051834_52434);
 
@@ -96,7 +96,7 @@ INCLUDE_ASM("asm/nonmatchings/51630", func_80053754_54354);
 
 INCLUDE_ASM("asm/nonmatchings/51630", func_800537A0_543A0);
 
-INCLUDE_ASM("asm/nonmatchings/51630", func_800537F8_543F8);
+INCLUDE_ASM("asm/nonmatchings/51630", MBCamera3Dto2D);
 
 INCLUDE_ASM("asm/nonmatchings/51630", func_8005390C_5450C);
 

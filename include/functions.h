@@ -24,10 +24,6 @@ void func_801028CC_29795C(void);
 void func_80088640_89240(void);
 void func_8008CE5C_8DA5C(void);
 
-void omInitObjMan(s32, s32);
-void omOvlGotoEx(s32 arg0, s16 arg1, u16 arg2);
-void omOvlHisChg(s16 arg0, s32 overlay, s16 event, s16 stat);
-
 void HuPrcVSleep(void); 
 void InitFadeIn(s32, s32);
 void InitFadeOut(s32, s32);
@@ -40,15 +36,11 @@ void func_80062CC0_638C0(void);
 void func_80063178_63D78(void);
 void func_80063844_64444(void);
 s32 func_800638C8_644C8(void);
-s32 omOvlReturnEx(s16);
-void omOvlKill(void);
-s32 omOvlCallEx(s32 overlayID, s16 event, s16 stat);
-omObjData* omAddObj(s16, u16, u16, s16, void*);
 void func_80079464_7A064(void);
 void func_800794A8_7A0A8(s32);
 s32 func_8008F618_90218(void);
 u16 GetSaveFileChecksum(u16 checksumAddrOffset, u16 size);
-void func_8001AFD8_1BBD8(s32 arg0, UnkEep* arg1, s16 arg2);
+void func_8001AFD8_1BBD8(s32 arg0, u16* arg1, s16 arg2);
 void ScissorSet(u8 arg0, f32 x1, f32 y1, f32 x2, f32 y2);
 void ViewportSet(u8, f32, f32, f32, f32, f32, f32);
 void func_80018E30_19A30(s32);
@@ -61,15 +53,13 @@ void func_800581A0_58DA0(void);
 void func_800593C0_59FC0(void);
 void func_8005965C_5A25C(void);
 void func_8005E2B8_5EEB8(void);
-void func_80029E80_2AA80(s16, s32, s32);
-void omDelPrcObj(void*);
+void func_80029E80_2AA80(s16, s16, s16);
 s32 func_8003F6F0_402F0(s16);
 void func_80067EF8_68AF8(s32);
 void func_800727F0_733F0(void);
 void PlayMusic(s16);
 s32 func_80018E78_19A78(void); //get current cam index
 void func_800202DC_20EDC(s32, f32, f32, f32);
-void func_80079E60_7AA60(void);
-void omSetStatBit(omObjData *obj, u16 stat);
+void func_80079E60_7AA60(omObjData* arg0);
 
 #endif

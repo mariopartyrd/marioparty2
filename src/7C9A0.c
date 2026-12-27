@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("asm/nonmatchings/7C9A0", func_8007BDA0_7C9A0);
+INCLUDE_ASM("asm/nonmatchings/7C9A0", HuProfInit);
 
 INCLUDE_ASM("asm/nonmatchings/7C9A0", func_8007BEC4_7CAC4);
 

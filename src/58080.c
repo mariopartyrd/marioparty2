@@ -28,7 +28,7 @@ s32 func_8005C6DC_5D2DC(GW_PLAYER*, s16);
 s32 func_8005C78C_5D38C(GW_PLAYER*, s32);
 s32 func_8005C8A0_5D4A0(s32);
 s32 func_8005C8AC_5D4AC(void*, s16);
-void* func_8005C980_5D580(void);
+void func_8005C980_5D580(omObjData*);
 s32 func_8005DCA0_5E8A0(s16);
 s32 func_8005DEB0_5EAB0(s16, u8);
 BoardPlayer *func_8005E688_5F288(s32, s32);
@@ -36,7 +36,7 @@ s32 func_8005E6E4_5F2E4(BoardPlayer*);
 s32 func_8007959C_7A19C(s32);
 s32 func_80082450_83050(s16, s16, s32, s32, s32);
 s32 func_800824B4_830B4(s16, s32, s32, s32, s32, s32);
-void func_8004430C_44F0C(void*);
+void MBModelKill(void*);
 
 extern s32 D_800CC754_CD354[6];
 extern s32 D_800CC76C_CD36C[6];
@@ -574,12 +574,12 @@ void func_8005E260_5EE60(s16 playerIndex) {
     GW_PLAYER* temp_v0;
 
     temp_v0 = BoardPlayerGet(playerIndex);
-    if (temp_v0->unk_24 != 0) {
-        if (temp_v0->unk_20 != 0) {
+    if (temp_v0->player_obj != NULL) {
+        if (temp_v0->unk_20 != NULL) {
             omDelPrcObj(temp_v0->unk_20);
         }
-        func_8004430C_44F0C(temp_v0->unk_24);
-        temp_v0->unk_24 = 0;
+        MBModelKill(temp_v0->player_obj);
+        temp_v0->player_obj = NULL;
     }
 }
 
