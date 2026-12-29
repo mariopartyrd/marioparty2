@@ -187,19 +187,19 @@ void func_80064C98_65898(void) {
     var_s2 = -1;
     var_a0 = 0;
     for (i = 0; i < MAX_PLAYERS; i++) {
-        if (var_a0 < gPlayers[i].coins_mg_bonus) {
+        if (var_a0 < GwPlayer[i].coins_mg_bonus) {
             var_s2 = i;
-            var_a0 = gPlayers[i].coins_mg_bonus;
+            var_a0 = GwPlayer[i].coins_mg_bonus;
         }
     }
 
     for (i = 0; i < MAX_PLAYERS; i++) {
-        if (gPlayers[i].coins_mg_bonus != 0) {
-            func_8004CA14_4D614(i, gPlayers[i].coins_mg_bonus);
+        if (GwPlayer[i].coins_mg_bonus != 0) {
+            func_8004CA14_4D614(i, GwPlayer[i].coins_mg_bonus);
             if (var_s2 == i) {
-                func_8006135C_61F5C(i, gPlayers[i].coins_mg_bonus, 1);
+                func_8006135C_61F5C(i, GwPlayer[i].coins_mg_bonus, 1);
             } else {
-                func_8006135C_61F5C(i, gPlayers[i].coins_mg_bonus, 0);    
+                func_8006135C_61F5C(i, GwPlayer[i].coins_mg_bonus, 0);    
             }            
         }
     }

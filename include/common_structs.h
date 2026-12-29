@@ -5,6 +5,16 @@
 #include "game/object.h"
 #include "game/math.h"
 
+#define CUR_PLAYER -1
+#define CUR_TURN -1
+
+#define MBD_MAX_PLAYERS 2
+#define MB_MAX_PLAYERS 4
+
+#define STAR_POSITIONS_TOTAL 8
+
+#define DICE_TOTAL 3
+
 typedef struct unkfunc_8001AFD8 {
     s16 unk0;
     struct unkfunc_8001AFD8* unk4; //is this correct?
@@ -47,6 +57,11 @@ typedef struct GW_SYSTEM {
     /* 0x25 - 800F93CD */ s8 unk_25;
     /* 0x26 - 800F93CE */ char unk_26[2];
 } GW_SYSTEM; //sizeof 0x28?
+
+enum PlayerFlags {
+    PLAYER_IS_CPU = 1,
+    PLAYER_UNK_04 = 4
+};
 
 // typedef struct omObjData {
 // /* 0x00 */ u16 stat;
@@ -120,8 +135,8 @@ typedef struct GW_PLAYER {
 /* 0x03 */ u8 port;
 /* 0x04 */ u8 character;
 /* 0x05 */ char unk_05; //likely padding
-/* 0x06 */ s16 flags;
-/* 0x08 */ s16 coins;
+/* 0x06 */ s16 stat;
+/* 0x08 */ s16 coin;
 /* 0x0A */ s16 coins_mg;
 /* 0x0C */ s16 coins_mg_bonus; //coins won on current minigame, also stores battle placement briefly
 /* 0x0E */ s16 stars;
@@ -133,19 +148,20 @@ typedef struct GW_PLAYER {
 /* 0x19 */ s8 item;
 /* 0x1A */ s8 turn_status;
 /* 0x1B */ s8 player_space_color; //(color for minigame dividing)
-/* 0x1C */ char unk_1C[4];
+/* 0x1C */ s8 turn;
+/* 0x1D */ char unk_1D[3];
 /* 0x20 */ void* unk_20;
 /* 0x24 */ Object* player_obj;
 /* 0x28 */ s16 coins_total;
-/* 0x2A */ s16 coins_max; //used for coin star
-/* 0x2C */ u8 happening_spaces_landed_on;
-/* 0x2D */ u8 red_spaces_landed_on;
-/* 0x2E */ u8 blue_spaces_landed_on;
-/* 0x2F */ u8 chance_spaces_landed_on;
-/* 0x30 */ u8 bowser_spaces_landed_on;
-/* 0x31 */ u8 battle_spaces_landed_on;
-/* 0x32 */ u8 item_spaces_landed_on;
-/* 0x33 */ u8 bank_spaces_landed_on;
+/* 0x2A */ s16 coinPrize; //used for coin star
+/* 0x2C */ s8 happening_spaces_landed_on;
+/* 0x2D */ s8 red_spaces_landed_on;
+/* 0x2E */ s8 blue_spaces_landed_on;
+/* 0x2F */ s8 chance_spaces_landed_on;
+/* 0x30 */ s8 bowser_spaces_landed_on;
+/* 0x31 */ s8 battle_spaces_landed_on;
+/* 0x32 */ s8 item_spaces_landed_on;
+/* 0x33 */ s8 bank_spaces_landed_on;
 } GW_PLAYER __attribute__((aligned(4))); //sizeof 0x34
 //P1 800FD2C0, P2 800FD2F4, P3 800FD328, P4 800FD35C
 

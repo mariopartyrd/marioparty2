@@ -52,7 +52,7 @@ void func_80102830_3AB9D0_name_5F(void) {
     omAddPrcObj(&func_80105B94_3AED34_name_5F, 0x1001U, 0x800, 0);
     
     for (i = 0; i < 4; i++) {
-        if (gPlayers[i].group == 0) {
+        if (GwPlayer[i].group == 0) {
             break;
         }
     }

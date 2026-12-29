@@ -1,5 +1,6 @@
 #include "common.h"
 #include "game/data.h"
+#include "58080.h"
 
 // MP3s UnkBoard8
 typedef struct {
@@ -14,7 +15,6 @@ typedef struct {
     s16* unk_1C;
 } BoardPlayer;
 
-GW_PLAYER* BoardPlayerGet(s32);
 s16 SprAnimRead(void*);
 s32 SprAnimSet(s16, s16, s16, s32);
 s32 SprPosSet(s16, s16, s16, s16);
@@ -29,7 +29,7 @@ s32 func_8005C78C_5D38C(GW_PLAYER*, s32);
 s32 func_8005C8A0_5D4A0(s32);
 s32 func_8005C8AC_5D4AC(void*, s16);
 void func_8005C980_5D580(omObjData*);
-s32 func_8005DCA0_5E8A0(s16);
+s32 MBPlayerComCheck(s16);
 s32 func_8005DEB0_5EAB0(s16, u8);
 BoardPlayer *func_8005E688_5F288(s32, s32);
 s32 func_8005E6E4_5F2E4(BoardPlayer*);
@@ -49,7 +49,7 @@ extern u16 D_800CC7C4_CD3C4[22][1];
 extern s16 *D_800E1CF0_E28F0;
 extern u16 D_800F6098_F6C98[]; // unknown size
 extern u16 D_8010163C_10223C[]; // unknown size
-extern GW_PLAYER gPlayers[];
+extern GW_PLAYER GwPlayer[];
 
 INCLUDE_ASM("asm/nonmatchings/58080", func_80057480_58080);
 
@@ -348,7 +348,7 @@ s32 func_8005CAD0_5D6D0(s32 arg0) {
     sp3C = 0;
     sp1E = 0;
     for (i = 0; i < 4; i++) {
-        if (func_8005DCA0_5E8A0(i) == 0 && gPlayers[i].port == arg0) {
+        if (MBPlayerComCheck(i) == 0 && GwPlayer[i].port == arg0) {
             sp1E = i;
             break;
         }
@@ -375,7 +375,7 @@ s32 func_8005CAD0_5D6D0(s32 arg0) {
     }
     boardPlayer2 = func_8005E688_5F288(8, 0);
     for (i = 0; i < 4; i++) {
-        tempBoardPlayer = BoardPlayerGet(i);
+        tempBoardPlayer = MBPlayerGet(i);
         mainFSData = DataRead(D_800CC754_CD354[tempBoardPlayer->character]);
         boardPlayer2->unk_0C[i] = SprAnimRead(mainFSData);
         SprAnimSet(boardPlayer2->unk_0A, i, boardPlayer2->unk_0C[i], 0);
@@ -398,13 +398,13 @@ s32 func_8005CAD0_5D6D0(s32 arg0) {
         DataClose(mainFSData);
     }
     for (i = 0; i < 4; i++) {
-        if (func_8005DCA0_5E8A0(i) != 0) {
-            SprAnimSet(boardPlayer3->unk_0A, i, boardPlayer3->unk_0C[D_800CC7AC_CD3AC[gPlayers[i].cpu_difficulty2 * 2]], 0);
-            SprAnimSet(boardPlayer3->unk_0A, (i + 4), boardPlayer3->unk_0C[D_800CC7AC_CD3AC[(gPlayers[i].cpu_difficulty2 * 2) + 1]], 0);
+        if (MBPlayerComCheck(i) != 0) {
+            SprAnimSet(boardPlayer3->unk_0A, i, boardPlayer3->unk_0C[D_800CC7AC_CD3AC[GwPlayer[i].cpu_difficulty2 * 2]], 0);
+            SprAnimSet(boardPlayer3->unk_0A, (i + 4), boardPlayer3->unk_0C[D_800CC7AC_CD3AC[(GwPlayer[i].cpu_difficulty2 * 2) + 1]], 0);
             SprPosSet(boardPlayer3->unk_0A, i, D_800CC7B4_CD3B4[i], D_800CC7BC_CD3BC[i] + 8);
         } else {
-            SprAnimSet(boardPlayer3->unk_0A, i, boardPlayer3->unk_0C[D_800CC7A4_CD3A4[gPlayers[i].port * 2]], 0);
-            SprAnimSet(boardPlayer3->unk_0A, i + 4, boardPlayer3->unk_0C[D_800CC7A4_CD3A4[gPlayers[i].port * 2]], 0);
+            SprAnimSet(boardPlayer3->unk_0A, i, boardPlayer3->unk_0C[D_800CC7A4_CD3A4[GwPlayer[i].port * 2]], 0);
+            SprAnimSet(boardPlayer3->unk_0A, i + 4, boardPlayer3->unk_0C[D_800CC7A4_CD3A4[GwPlayer[i].port * 2]], 0);
             SprPosSet(boardPlayer3->unk_0A, i, D_800CC7B4_CD3B4[i], D_800CC7BC_CD3BC[i] + 0x10);
             SprAttrSet(boardPlayer3->unk_0A, i + 4, 0x8000U);
         }
@@ -476,11 +476,11 @@ s32 func_8005CAD0_5D6D0(s32 arg0) {
         }
         if (D_8010163C_10223C[arg0] & 0x8000) {
             func_8007959C_7A19C(2);
-            tempBoardPlayer = BoardPlayerGet((s16)sp1E);
+            tempBoardPlayer = MBPlayerGet((s16)sp1E);
             func_8005C8A0_5D4A0(1);
             var_s1 = tempBoardPlayer->cpu_difficulty2;
             i = -1;
-            if (func_8005DCA0_5E8A0(sp1E)) {
+            if (MBPlayerComCheck(sp1E)) {
                 i = 4;
             }
             while (1) {
@@ -517,13 +517,13 @@ s32 func_8005CAD0_5D6D0(s32 arg0) {
                 }
                 if (i >= 0) {
                     func_8005C6DC_5D2DC(tempBoardPlayer, i);
-                    if (func_8005DCA0_5E8A0(sp1E) != 0) {
-                        SprAnimSet(boardPlayer3->unk_0A, sp1E, boardPlayer3->unk_0C[D_800CC7AC_CD3AC[gPlayers[(s16)sp1E].cpu_difficulty2 * 2]], 0);
-                        SprAnimSet(boardPlayer3->unk_0A, sp1E + 4, boardPlayer3->unk_0C[D_800CC7AC_CD3AC[(gPlayers[(s16)sp1E].cpu_difficulty2) * 2 + 1]], 0);
+                    if (MBPlayerComCheck(sp1E) != 0) {
+                        SprAnimSet(boardPlayer3->unk_0A, sp1E, boardPlayer3->unk_0C[D_800CC7AC_CD3AC[GwPlayer[(s16)sp1E].cpu_difficulty2 * 2]], 0);
+                        SprAnimSet(boardPlayer3->unk_0A, sp1E + 4, boardPlayer3->unk_0C[D_800CC7AC_CD3AC[(GwPlayer[(s16)sp1E].cpu_difficulty2) * 2 + 1]], 0);
                         SprPosSet(boardPlayer3->unk_0A, sp1E, D_800CC7B4_CD3B4[(s16)sp1E], D_800CC7BC_CD3BC[(s16)sp1E] + 8);
                         SprAttrReset(boardPlayer3->unk_0A, sp1E + 4, 0x8000U);
                     } else {
-                        SprAnimSet(boardPlayer3->unk_0A, sp1E, boardPlayer3->unk_0C[D_800CC7A4_CD3A4[gPlayers[(s16)sp1E].port * 2]], 0);
+                        SprAnimSet(boardPlayer3->unk_0A, sp1E, boardPlayer3->unk_0C[D_800CC7A4_CD3A4[GwPlayer[(s16)sp1E].port * 2]], 0);
                         SprPosSet(boardPlayer3->unk_0A, sp1E, D_800CC7B4_CD3B4[(s16)sp1E], D_800CC7BC_CD3BC[(s16)sp1E] + 0x10);
                         SprAttrSet(boardPlayer3->unk_0A, sp1E + 4, 0x8000U);
                     }
@@ -561,59 +561,3 @@ INCLUDE_ASM("asm/nonmatchings/58080", func_8005D7D4_5E3D4);
 INCLUDE_ASM("asm/nonmatchings/58080", func_8005D88C_5E48C);
 
 INCLUDE_ASM("asm/nonmatchings/58080", func_8005DA20_5E620);
-
-s16 GetCurrentPlayerIndex(void) {
-    return GwSystem.current_player_index;
-}
-
-INCLUDE_ASM("asm/nonmatchings/58080", BoardPlayerGet);
-
-INCLUDE_ASM("asm/nonmatchings/58080", func_8005DC84_5E884);
-
-INCLUDE_ASM("asm/nonmatchings/58080", func_8005DCA0_5E8A0);
-
-INCLUDE_ASM("asm/nonmatchings/58080", func_8005DCC8_5E8C8);
-
-INCLUDE_ASM("asm/nonmatchings/58080", BoardSpaceGet);
-
-INCLUDE_ASM("asm/nonmatchings/58080", func_8005DD68_5E968);
-
-INCLUDE_ASM("asm/nonmatchings/58080", func_8005DDEC_5E9EC);
-
-INCLUDE_ASM("asm/nonmatchings/58080", func_8005DEB0_5EAB0);
-
-INCLUDE_ASM("asm/nonmatchings/58080", func_8005DF18_5EB18);
-
-INCLUDE_ASM("asm/nonmatchings/58080", func_8005DF78_5EB78);
-
-INCLUDE_ASM("asm/nonmatchings/58080", func_8005DFE8_5EBE8);
-
-INCLUDE_ASM("asm/nonmatchings/58080", func_8005E130_5ED30);
-
-INCLUDE_ASM("asm/nonmatchings/58080", func_8005E154_5ED54);
-
-INCLUDE_ASM("asm/nonmatchings/58080", func_8005E1A0_5EDA0);
-
-INCLUDE_ASM("asm/nonmatchings/58080", func_8005E1DC_5EDDC);
-
-INCLUDE_ASM("asm/nonmatchings/58080", func_8005E228_5EE28);
-
-void func_8005E260_5EE60(s16 playerIndex) {
-    GW_PLAYER* temp_v0;
-
-    temp_v0 = BoardPlayerGet(playerIndex);
-    if (temp_v0->player_obj != NULL) {
-        if (temp_v0->unk_20 != NULL) {
-            omDelPrcObj(temp_v0->unk_20);
-        }
-        MBModelKill(temp_v0->player_obj);
-        temp_v0->player_obj = NULL;
-    }
-}
-
-INCLUDE_ASM("asm/nonmatchings/58080", func_8005E2B8_5EEB8);
-
-void func_8005E2F4_5EEF4(void) {
-}
-
-INCLUDE_ASM("asm/nonmatchings/58080", func_8005E2FC_5EEFC);

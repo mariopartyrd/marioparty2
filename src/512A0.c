@@ -22,9 +22,9 @@ INCLUDE_ASM("asm/nonmatchings/512A0", func_800508B4_514B4);
 
 INCLUDE_ASM("asm/nonmatchings/512A0", func_800508C8_514C8);
 
-INCLUDE_ASM("asm/nonmatchings/512A0", func_800508E4_514E4);
+INCLUDE_ASM("asm/nonmatchings/512A0", MBKSuitMotionSet);
 
-INCLUDE_ASM("asm/nonmatchings/512A0", func_80050910_51510);
+INCLUDE_ASM("asm/nonmatchings/512A0", MBKSuitMotionShiftSet);
 
 INCLUDE_ASM("asm/nonmatchings/512A0", func_80050950_51550);
 

@@ -30,8 +30,8 @@ void func_801028A0_40ED00_Results(omObjData* arg0) {
 
     if (D_801076A2_413B02_Results != 1) {
         for (i = 0; i < 4; i++) {
-            if (!(gPlayers[i].flags & 1)) {
-                if (D_800F9D24_FA924[gPlayers[i].port] & (A_BUTTON | START_BUTTON)) {
+            if (!(GwPlayer[i].stat & 1)) {
+                if (D_800F9D24_FA924[GwPlayer[i].port] & (A_BUTTON | START_BUTTON)) {
                     D_801076A1_413B01_Results = 1;
                 }
             }
@@ -134,21 +134,21 @@ void func_80104B90_410FF0_Results(void) {
     s32 i;
 
     for (i = 0; i < MAX_PLAYERS; i++) {
-        D_80107860_413CC0_Results[i] = gPlayers[i].coins;
-        D_80107830_413C90_Results[i] =  gPlayers[i].coins_mg_bonus;
-        D_80107838_413C98_Results[i] = gPlayers[i].coins_mg;
-        if ((gPlayers[i].coins + D_80107830_413C90_Results[i] + D_80107838_413C98_Results[i]) > 999) {
-            D_80107830_413C90_Results[i] = 999 - gPlayers[i].coins;
+        D_80107860_413CC0_Results[i] = GwPlayer[i].coin;
+        D_80107830_413C90_Results[i] =  GwPlayer[i].coins_mg_bonus;
+        D_80107838_413C98_Results[i] = GwPlayer[i].coins_mg;
+        if ((GwPlayer[i].coin + D_80107830_413C90_Results[i] + D_80107838_413C98_Results[i]) > 999) {
+            D_80107830_413C90_Results[i] = 999 - GwPlayer[i].coin;
             D_80107838_413C98_Results[i] = 0;
         }
-        if ((gPlayers[i].coins + D_80107830_413C90_Results[i] + D_80107838_413C98_Results[i] < 0)) {
-            D_80107830_413C90_Results[i] = -gPlayers[i].coins;
+        if ((GwPlayer[i].coin + D_80107830_413C90_Results[i] + D_80107838_413C98_Results[i] < 0)) {
+            D_80107830_413C90_Results[i] = -GwPlayer[i].coin;
             D_80107838_413C98_Results[i] = 0;
         }
-        gPlayers[i].coins_total += gPlayers[i].coins_mg;
-        gPlayers[i].coins_total += gPlayers[i].coins_mg_bonus;
-        D_80107840_413CA0_Results[i] = gPlayers[i].coins_mg_bonus;
-        D_80107848_413CA8_Results[i] = gPlayers[i].coins_mg;
+        GwPlayer[i].coins_total += GwPlayer[i].coins_mg;
+        GwPlayer[i].coins_total += GwPlayer[i].coins_mg_bonus;
+        D_80107840_413CA0_Results[i] = GwPlayer[i].coins_mg_bonus;
+        D_80107848_413CA8_Results[i] = GwPlayer[i].coins_mg;
     }
 }
 

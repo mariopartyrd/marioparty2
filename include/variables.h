@@ -6,7 +6,7 @@
 extern s16 omovlhisidx;
 extern omOvlHisData omovlhis[12];
 extern GW_SYSTEM GwSystem;
-extern GW_PLAYER gPlayers[4];
+extern GW_PLAYER GwPlayer[5];
 
 extern s16 D_800FA660_FB260[];
 extern s16 D_800CD430_CE030;

@@ -11,7 +11,7 @@ void func_80062B14_63714(void);
 s32 _CheckFlag(s32);
 void _SetFlag(s32);
 void _ClearFlag(s32);
-void func_80044F88_45B88(s32, s32);
+void func_80044F88_45B88(s16, s16);
 void func_80045184_45D84(s32, s32);
 void func_800451F8_45DF8(s32, s32);
 void func_800453C4_45FC4(s32, s32);

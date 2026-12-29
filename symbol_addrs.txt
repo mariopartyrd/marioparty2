@@ -142,7 +142,14 @@ ScissorSet = 0x80018BD0; //rom:0x197D0
 ViewportSet = 0x80018C34; //rom:0x19834
 CameraScissorSet = 0x80020324; //rom:0x20F24
 CameraViewportSet = 0x80020378; //rom:0x20F78
-GetCurrentPlayerIndex = 0x8005DC30; // rom:0x5E830
+MBPlayerTurnGet = 0x8005DC30; // rom:0x5E830
+MBPlayerComCheck = 0x8005DCA0; //rom:0x5E8A0
+MBPlayerCoinAdd = 0x8005DCC8; //rom:0x5E8C8
+MBPlayerMotionSet = 0x8005DD68; //rom:0x5E968
+MBKSuitMotionSet = 0x800508E4; //rom:0x514E4
+MBKSuitMotionShiftSet = 0x80050910; //rom:0x51510
+MBPlayerModelCreate = 0x8005DFE8; //rom:0x5EBE8
+
 HmfModelObjAttrSet = 0x800298E8; // rom:0x2A4E8
 
 sprintf = 0x800A5660; // rom:0xA6260
@@ -252,7 +259,7 @@ HuPrcCall = 0x8007DAA0; // rom:0x7E6A0
 HuPrcMemAlloc = 0x8007DBFC; // rom:0x7E7FC
 HuPrcMemFree = 0x8007DC2C; // rom:0x7E82C
 
-BoardPlayerGet = 0x8005DC3C; // rom:0x5E83C
+MBPlayerGet = 0x8005DC3C; // rom:0x5E83C
 
 InitFadeIn = 0x8008F544; // rom:0x90144
 InitFadeOut = 0x8008F5AC; // rom:0x901AC
@@ -281,7 +288,7 @@ omOvlGotoEx = 0x800771EC; // rom:0x77DEC
 omOvlHisChg = 0x80077538; // rom:0x78138
 omOvlCallEx = 0x800770EC; // rom:0x77CEC
 omOvlReturnEx = 0x80077160; // rom:0x77D60
-BoardSpaceGet = 0x8005DD38; // rom:0x5E938
+MBPlayerCoinCheck = 0x8005DD38; // rom:0x5E938
 HuGetPadInserted = 0x800172CC; //rom:0x17ECC
 print8 = 0x8007C74C; // rom:0x7D34C
 DataRead = 0x80017680; // rom:0x18280
@@ -322,6 +329,7 @@ MBModelDispOn = 0x80044258; //rom:0x44E58
 MBModelDispOff = 0x800442DC; //rom:0x44EDC
 MBMotionSet = 0x80044494; //rom:0x45094
 MBMotionShiftSet = 0x80044530; //rom:0x45130
+MBPlayerCurrentCheck = 0x8005DC84; //rom:0x5E884
 
 rspbootTextStart = 0x800B8590; //rom:0xB9190 name_end:rspbootTextEnd
 gspF3DEX2_fifoTextStart = 0x800B8660; //rom:0xB9260
@@ -356,7 +364,7 @@ _ovltbl = 0x800C8874; // rom:0xC9474 size:0x1050
 rnd_seed = 0x800C99B4;
 omovlhis = 0x800FDBE8; // size:0x60
 omovlhisidx = 0x800CD418; // type:s16
-gPlayers = 0x800FD2C0; // size:0xD0
+GwPlayer = 0x800FD2C0; // size:0xD0
 D_800C9B60 = 0x800C9B60; // size:0x10
 D_800CCC10 = 0x800CCC10; // type:s16
 GwSystem = 0x800F93A8; // size:0x28

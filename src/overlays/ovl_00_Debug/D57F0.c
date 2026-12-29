@@ -179,15 +179,15 @@ void func_80102800_D57F0_Debug(void) {
     if (D_800CD408_CE008 < 0x47) {
         //award players coins collected during minigame
         for (i = 0; i < 4; i++) {
-            s16 totalCoins = gPlayers[i].coins + gPlayers[i].coins_mg;
-            gPlayers[i].coins = totalCoins;
+            s16 totalCoins = GwPlayer[i].coin + GwPlayer[i].coins_mg;
+            GwPlayer[i].coin = totalCoins;
             if (totalCoins > 999) {
-                gPlayers[i].coins = 999;
+                GwPlayer[i].coin = 999;
             }
-            if (gPlayers[i].coins < 0) {
-                gPlayers[i].coins = 0;
+            if (GwPlayer[i].coin < 0) {
+                GwPlayer[i].coin = 0;
             }
-            gPlayers[i].coins_mg = 0;
+            GwPlayer[i].coins_mg = 0;
         }
     }
     
@@ -278,7 +278,7 @@ void func_80103594_D6584_Debug(omObjData* arg0) {
     }
 
     for (i = 0; i < 4; i++) {
-        gPlayers[i].character = i;
+        GwPlayer[i].character = i;
         D_801073F0_DA3E0_Debug[i] = i;
         D_801073BC_DA3AC_Debug[i] = 0;
         D_80107460_DA450_Debug[i] = 0.0f;
@@ -320,7 +320,7 @@ void func_80103594_D6584_Debug(omObjData* arg0) {
     }
 
     for (i = 0; i < 4; i++) {
-        debug_gPlayers[i] = gPlayers[i];
+        debug_gPlayers[i] = GwPlayer[i];
     }
 
     func_80105BDC_D8BCC_Debug();
@@ -442,7 +442,7 @@ void func_80103C4C_D6C3C_Debug(omObjData* arg0) {
             func_80068964_69564();
             func_80068A20_69620();
             for (i = 0; i < MAX_PLAYERS; i++) {
-                debug_gPlayers[i] = gPlayers[i];
+                debug_gPlayers[i] = GwPlayer[i];
             }
             func_80105BDC_D8BCC_Debug();
             arg0->func = &func_80103838_D6828_Debug;
@@ -582,11 +582,11 @@ void func_80104FB4_D7FA4_Debug(omObjData * obj) {
                     }
 
                     if (var_s0_4 == 1) {
-                        gPlayers[sp18.unk_08[var_s3]].character = sp18.unk_00[0];
+                        GwPlayer[sp18.unk_08[var_s3]].character = sp18.unk_00[0];
                         D_801073C0_DA3B0_Debug[sp18.unk_00[0]] = 1;
                     } else {
                         u8 a0 = rand8() % var_s0_4;
-                        gPlayers[sp18.unk_08[var_s3]].character = sp18.unk_00[a0];
+                        GwPlayer[sp18.unk_08[var_s3]].character = sp18.unk_00[a0];
                         D_801073C0_DA3B0_Debug[sp18.unk_00[a0]] = 1;
                     }
                     
@@ -619,38 +619,38 @@ void func_80104FB4_D7FA4_Debug(omObjData * obj) {
                     sprintf(D_80101080_101C80, "------");
                     func_80105B5C_D8B4C_Debug(((i * 0x38) + 0x38) & 0xFFFF, 0x90U, D_80101080_101C80, 0xFU, 7U);
                 } else {
-                    func_800298A4_2A4A4(D_801073C6_DA3B6_Debug[gPlayers[i].character], 4, 0);
-                    func_80029714_2A314(D_801073C6_DA3B6_Debug[gPlayers[i].character], (f32)(i * 0x1A4) - 650.0f, -120.0f, 0.0f);
-                    Hu3DModelScaleSet(D_801073C6_DA3B6_Debug[gPlayers[i].character], 2.0f, 2.0f, 2.0f);
+                    func_800298A4_2A4A4(D_801073C6_DA3B6_Debug[GwPlayer[i].character], 4, 0);
+                    func_80029714_2A314(D_801073C6_DA3B6_Debug[GwPlayer[i].character], (f32)(i * 0x1A4) - 650.0f, -120.0f, 0.0f);
+                    Hu3DModelScaleSet(D_801073C6_DA3B6_Debug[GwPlayer[i].character], 2.0f, 2.0f, 2.0f);
                     if (D_801073BC_DA3AC_Debug[i] == 1) {
                         D_80107460_DA450_Debug[i] = 0.0f;
                     }
-                    func_8002979C_2A39C(D_801073C6_DA3B6_Debug[gPlayers[i].character], 0.0f, D_80107460_DA450_Debug[i], 0.0f);
+                    func_8002979C_2A39C(D_801073C6_DA3B6_Debug[GwPlayer[i].character], 0.0f, D_80107460_DA450_Debug[i], 0.0f);
                     D_80107460_DA450_Debug[i] += 1.0f;
                     if (D_80107460_DA450_Debug[i] >= 360.0f) {
                         D_80107460_DA450_Debug[i] -= 360.0f;
                     }
                     temp_s0_3 = (D_801073BC_DA3AC_Debug[i] != 0) ? 0xF : 0xC;
-                    sprintf(D_80101080_101C80, D_801069B4_D99A4_Debug[gPlayers[i].character]);
+                    sprintf(D_80101080_101C80, D_801069B4_D99A4_Debug[GwPlayer[i].character]);
                     func_80105B5C_D8B4C_Debug((i * 0x38 + 0x38), 0x90U, D_80101080_101C80, temp_s0_3, temp_s0_3 - 8);
                     if ((D_80107470_DA460_Debug[i] & 0x10) && (D_801073BC_DA3AC_Debug[i] == 0)) {
                         D_801073BC_DA3AC_Debug[i] = 1;
-                        func_80029B80_2A780(D_801073C6_DA3B6_Debug[gPlayers[i].character], D_801073E4_DA3D4_Debug[gPlayers[i].character]);
-                        func_80029E80_2AA80(D_801073C6_DA3B6_Debug[gPlayers[i].character], 1, 0);
-                        func_80029E80_2AA80(D_801073C6_DA3B6_Debug[gPlayers[i].character], 2, 2);
+                        func_80029B80_2A780(D_801073C6_DA3B6_Debug[GwPlayer[i].character], D_801073E4_DA3D4_Debug[GwPlayer[i].character]);
+                        func_80029E80_2AA80(D_801073C6_DA3B6_Debug[GwPlayer[i].character], 1, 0);
+                        func_80029E80_2AA80(D_801073C6_DA3B6_Debug[GwPlayer[i].character], 2, 2);
                         func_80105964_D8954_Debug(2);
                     } else if (D_80107470_DA460_Debug[i] & 0x20) {
                         if (D_801073BC_DA3AC_Debug[i] == 1) {
                             D_801073BC_DA3AC_Debug[i] = 0;
-                            func_80029B80_2A780(D_801073C6_DA3B6_Debug[gPlayers[i].character], D_801073D8_DA3C8_Debug[gPlayers[i].character]);
-                            func_80029E80_2AA80(D_801073C6_DA3B6_Debug[gPlayers[i].character], 1, 0);
-                            func_80029E80_2AA80(D_801073C6_DA3B6_Debug[gPlayers[i].character], 2, 2);
+                            func_80029B80_2A780(D_801073C6_DA3B6_Debug[GwPlayer[i].character], D_801073D8_DA3C8_Debug[GwPlayer[i].character]);
+                            func_80029E80_2AA80(D_801073C6_DA3B6_Debug[GwPlayer[i].character], 1, 0);
+                            func_80029E80_2AA80(D_801073C6_DA3B6_Debug[GwPlayer[i].character], 2, 2);
                             func_80105964_D8954_Debug(3);
                         }
                     }
                     if (D_801073BC_DA3AC_Debug[i] == 0) {
                         if (D_80107470_DA460_Debug[i] & 4) {
-                            var_s1 = gPlayers[i].character - 1;
+                            var_s1 = GwPlayer[i].character - 1;
                             func_80105964_D8954_Debug(0);
 
                             while (1) {
@@ -663,7 +663,7 @@ void func_80104FB4_D7FA4_Debug(omObjData * obj) {
                                 var_s1--;
                             }
                         } else if (D_80107470_DA460_Debug[i] & 8) {
-                            var_s1 = gPlayers[i].character + 1;
+                            var_s1 = GwPlayer[i].character + 1;
                             func_80105964_D8954_Debug(0);
 
                             while (1) {
@@ -679,10 +679,10 @@ void func_80104FB4_D7FA4_Debug(omObjData * obj) {
                             continue;
                         }
 
-                        D_801073C0_DA3B0_Debug[gPlayers[i].character] = 0;
-                        func_800298A4_2A4A4(D_801073C6_DA3B6_Debug[gPlayers[i].character], 4, 4);
-                        gPlayers[i].character = var_s1;
-                        D_801073C0_DA3B0_Debug[gPlayers[i].character] = 1;
+                        D_801073C0_DA3B0_Debug[GwPlayer[i].character] = 0;
+                        func_800298A4_2A4A4(D_801073C6_DA3B6_Debug[GwPlayer[i].character], 4, 4);
+                        GwPlayer[i].character = var_s1;
+                        D_801073C0_DA3B0_Debug[GwPlayer[i].character] = 1;
                         D_80107460_DA450_Debug[i] = 0.0f;
                     }
                 }
@@ -774,13 +774,13 @@ void func_80105C50_D8C40_Debug(void) {
 
     for (i = 0; i < MAX_PLAYERS; i++, player++, debugPlayer++) {
         debugPlayer = &debug_gPlayers[i];
-        player = &gPlayers[i];
+        player = &GwPlayer[i];
         
-        player->flags = debugPlayer->flags;
+        player->stat = debugPlayer->stat;
         player->group = debugPlayer->group;
         player->port = debugPlayer->port;
         player->cpu_difficulty = debugPlayer->cpu_difficulty;
-        player->coins = debugPlayer->coins;
+        player->coin = debugPlayer->coin;
     }
 }
 

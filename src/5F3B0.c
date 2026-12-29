@@ -76,9 +76,9 @@ void func_8005E7B0_5F3B0(s32 arg0) {
     s32 i;
     
     temp_s2 = &D_80101510_102110[arg0];
-    coinDigits.unk_00[0] = gPlayers[arg0].coins / 100;
-    coinDigits.unk_00[1] = gPlayers[arg0].coins / 10 % 10;
-    coinDigits.unk_00[2] = gPlayers[arg0].coins % 10;
+    coinDigits.unk_00[0] = GwPlayer[arg0].coin / 100;
+    coinDigits.unk_00[1] = GwPlayer[arg0].coin / 10 % 10;
+    coinDigits.unk_00[2] = GwPlayer[arg0].coin % 10;
 
     if (coinDigits.unk_00[0] == 0) {
         if (coinDigits.unk_00[1] == 0) {
@@ -105,22 +105,22 @@ void func_8005E7B0_5F3B0(s32 arg0) {
         func_8008225C_82E5C(temp_s2->unk_08, i + 4, 1);
     }
 
-    if (gPlayers[arg0].stars > 99) {
+    if (GwPlayer[arg0].stars > 99) {
         func_800822A8_82EA8(temp_s2->unk_08, 7, 9, 0);
         func_800822A8_82EA8(temp_s2->unk_08, 8, 9, 0);
     } else {
-        if (gPlayers[arg0].stars > 9) {
-            func_800822A8_82EA8(temp_s2->unk_08, 7, (gPlayers[arg0].stars / 10), 0);
+        if (GwPlayer[arg0].stars > 9) {
+            func_800822A8_82EA8(temp_s2->unk_08, 7, (GwPlayer[arg0].stars / 10), 0);
         } else {
             func_800822A8_82EA8(temp_s2->unk_08, 7, 10, 0);
         }
-        func_800822A8_82EA8(temp_s2->unk_08, 8, gPlayers[arg0].stars % 10, 0);
+        func_800822A8_82EA8(temp_s2->unk_08, 8, GwPlayer[arg0].stars % 10, 0);
     }
     func_8008225C_82E5C(temp_s2->unk_08, 7, 1);
     func_8008225C_82E5C(temp_s2->unk_08, 8, 1);
 
-    coinDigits.unk_08[0] = gPlayers[arg0].coins;
-    coinDigits.unk_08[1] = gPlayers[arg0].stars;
+    coinDigits.unk_08[0] = GwPlayer[arg0].coin;
+    coinDigits.unk_08[1] = GwPlayer[arg0].stars;
     for (i = 0; i < 2; i++) {
         if ((i != 0 && temp_s2->unk_44[i] != coinDigits.unk_08[i]) || (i == 0 && D_800E1D48_E2948[arg0] != 0)) {
             if (temp_s2->unk2[i] == 0) {
@@ -191,13 +191,13 @@ void func_8005ED40_5F940(void) {
                         for (j = 0; j < 12; j++) {
                             SprAttrReset(sprite->unk_08, j, 0x8000);
                         }
-                        if ((gPlayers[i].flags & 1) && !(sprite->unk_06 & 1)) {
+                        if ((GwPlayer[i].stat & 1) && !(sprite->unk_06 & 1)) {
                             SprAttrReset(sprite->unk_08, 9, 0x8000);
                         } else {
                             SprAttrSet(sprite->unk_08, 9, 0x8000);
                         }
 
-                        if ((gPlayers[i].item != -1) && !(sprite->unk_06 & 1)) {
+                        if ((GwPlayer[i].item != -1) && !(sprite->unk_06 & 1)) {
                             SprAttrReset(sprite->unk_08, 0xB, 0x8000);
                         } else {
                             SprAttrSet(sprite->unk_08, 0xB, 0x8000);
@@ -218,7 +218,7 @@ void func_8005ED40_5F940(void) {
                         if (sprite->unk_36 != -1) {
                             SprAttrReset(sprite->unk_08, j, 0x8000);
                         }
-                        if ((gPlayers[i].flags) & 1 && !(sprite->unk_06 & 1)) {
+                        if ((GwPlayer[i].stat) & 1 && !(sprite->unk_06 & 1)) {
                             SprAttrReset(sprite->unk_08, 9, 0x8000);
                         } else {
                             SprAttrSet(sprite->unk_08, 9, 0x8000);
@@ -291,8 +291,8 @@ void func_8005FCE8_608E8(s32 arg0) {
         sprite->unk2[i] = 0;
     }
 
-    sprite->unk_44[0] = gPlayers[arg0].coins;
-    sprite->unk_44[1] = gPlayers[arg0].stars;
+    sprite->unk_44[0] = GwPlayer[arg0].coin;
+    sprite->unk_44[1] = GwPlayer[arg0].stars;
     sprite->unk_06 = 0;
     sprite->unk1 = -1;
     sprite->unk_00 = 0;
