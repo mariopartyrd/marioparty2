@@ -12,7 +12,27 @@ INCLUDE_ASM("asm/nonmatchings/4F650", func_8004F1A4_4FDA4);
 
 INCLUDE_ASM("asm/nonmatchings/4F650", func_8004F1B4_4FDB4);
 
+INCLUDE_RODATA("asm/nonmatchings/4F650", D_800D2CAC_D38AC);
+
+INCLUDE_RODATA("asm/nonmatchings/4F650", D_800D2CBC_D38BC);
+
+INCLUDE_RODATA("asm/nonmatchings/4F650", D_800D2CCC_D38CC);
+
+INCLUDE_RODATA("asm/nonmatchings/4F650", D_800D2CDC_D38DC);
+
+INCLUDE_RODATA("asm/nonmatchings/4F650", D_800D2CEC_D38EC);
+
+INCLUDE_RODATA("asm/nonmatchings/4F650", D_800D2CFC_D38FC);
+
+INCLUDE_RODATA("asm/nonmatchings/4F650", D_800D2D0C_D390C);
+
+INCLUDE_RODATA("asm/nonmatchings/4F650", D_800D2D14_D3914);
+
+INCLUDE_RODATA("asm/nonmatchings/4F650", D_800D2D1C_D391C);
+
 INCLUDE_ASM("asm/nonmatchings/4F650", func_8004F5E8_501E8);
+
+INCLUDE_RODATA("asm/nonmatchings/4F650", D_800D2D28_D3928);
 
 INCLUDE_ASM("asm/nonmatchings/4F650", func_8004F7F0_503F0);
 

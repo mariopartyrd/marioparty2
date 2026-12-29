@@ -1,5 +1,7 @@
 #include "common.h"
 
+extern s32 fontcolor;
+
 #define PAGES_MAX 7
 #define ROWS 10
 
@@ -65,7 +67,7 @@ void func_8008F624_90224(s32, s32, s32);                     /* extern */
 void func_80105C50_D8C40_Debug(void);                      /* extern */
 
 void func_8001A7C8_1B3C8(u16, f32);
-void DrawDebugText(u16, u16, char*);
+void print8(u16, u16, char*);
 s32 HuGetPadInserted(s16);
 void espDispOn(u16);
 void func_8001CA48_1D648(void);
@@ -114,7 +116,6 @@ void func_80103E50_D6E40_Debug(void);
 void func_80104ADC_D7ACC_Debug(void);
 
 extern GW_PLAYER debug_gPlayers[4];
-extern s32 D_800F8420_F9020;
 extern f32 D_800FA610_FB210;
 extern Vec D_800FD474_FE074;
 extern Vec D_8010274C_10334C;
@@ -496,10 +497,10 @@ void func_80104ADC_D7ACC_Debug(void) {
         if (temp_s2 < (temp_s2 - D_801069E8_D99D8_Debug) + var_s4) {
             var_s4 = (temp_s2 - D_801069E8_D99D8_Debug) + var_s4 - temp_s2;
         }
-        D_800F8420_F9020 = 9;
-        DrawDebugText(temp_s3, ((temp_s2 - D_801069E8_D99D8_Debug) + var_s5), D_80101080_101C80);
-        D_800F8420_F9020 = 0xD;
-        DrawDebugText(temp_s3, ((temp_s2 - D_801069E8_D99D8_Debug) + var_s4), D_80101080_101C80);
+        fontcolor = 9;
+        print8(temp_s3, ((temp_s2 - D_801069E8_D99D8_Debug) + var_s5), D_80101080_101C80);
+        fontcolor = 0xD;
+        print8(temp_s3, ((temp_s2 - D_801069E8_D99D8_Debug) + var_s4), D_80101080_101C80);
     }
 
     for (i = 0; i < D_801069EC_D99DC_Debug; i++) {
@@ -512,10 +513,10 @@ void func_80104ADC_D7ACC_Debug(void) {
     temp_s3 = func_800A5610_A6210(D_80101080_101C80) * 8 - 0xA0;
     temp_s3 = 0xA0 - temp_s3;
     temp_s3 >>= 1;
-    D_800F8420_F9020 = 7;
-    DrawDebugText((temp_s3 + 1), ((temp_s2 + 1) - D_801069E8_D99D8_Debug), D_80101080_101C80);
-    D_800F8420_F9020 = 0xF;
-    DrawDebugText(temp_s3, (temp_s2 - D_801069E8_D99D8_Debug), D_80101080_101C80);
+    fontcolor = 7;
+    print8((temp_s3 + 1), ((temp_s2 + 1) - D_801069E8_D99D8_Debug), D_80101080_101C80);
+    fontcolor = 0xF;
+    print8(temp_s3, (temp_s2 - D_801069E8_D99D8_Debug), D_80101080_101C80);
 }
 
 void func_80104FA4_D7F94_Debug(omObjData* obj) {
@@ -747,10 +748,10 @@ void func_80105A2C_D8A1C_Debug(s32 arg0) {
 }
 
 void func_80105B5C_D8B4C_Debug(u16 arg0, u16 arg1, char* arg2, u16 arg3, u16 arg4) {
-    D_800F8420_F9020 = arg4;
-    DrawDebugText((arg0 + 1), (arg1 + 1), arg2);
-    D_800F8420_F9020 = arg3;
-    DrawDebugText(arg0, arg1, arg2);
+    fontcolor = arg4;
+    print8((arg0 + 1), (arg1 + 1), arg2);
+    fontcolor = arg3;
+    print8(arg0, arg1, arg2);
 }
 
 void func_80105BDC_D8BCC_Debug(void) {

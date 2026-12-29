@@ -51,6 +51,8 @@ INCLUDE_ASM("asm/nonmatchings/274D0", func_800275C4_281C4);
 
 INCLUDE_ASM("asm/nonmatchings/274D0", func_800277B0_283B0);
 
+INCLUDE_RODATA("asm/nonmatchings/274D0", D_800D21FC_D2DFC);
+
 INCLUDE_ASM("asm/nonmatchings/274D0", Hu3DModelCreate);
 
 INCLUDE_ASM("asm/nonmatchings/274D0", func_80027D3C_2893C);
@@ -150,6 +152,8 @@ INCLUDE_ASM("asm/nonmatchings/274D0", func_8002AC10_2B810);
 INCLUDE_ASM("asm/nonmatchings/274D0", func_8002ACF0_2B8F0);
 
 INCLUDE_ASM("asm/nonmatchings/274D0", func_8002AF2C_2BB2C);
+
+INCLUDE_RODATA("asm/nonmatchings/274D0", D_800D2210_D2E10);
 
 INCLUDE_ASM("asm/nonmatchings/274D0", func_8002B184_2BD84);
 

@@ -175,6 +175,8 @@ INCLUDE_ASM("asm/nonmatchings/63670", func_80064184_64D84);
 
 INCLUDE_ASM("asm/nonmatchings/63670", func_80064200_64E00);
 
+INCLUDE_RODATA("asm/nonmatchings/63670", D_800D3020_D3C20);
+
 INCLUDE_ASM("asm/nonmatchings/63670", func_800645C8_651C8);
 
 void func_80064C98_65898(void) {

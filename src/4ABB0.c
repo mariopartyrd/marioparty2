@@ -15,6 +15,10 @@ INCLUDE_ASM("asm/nonmatchings/4ABB0", func_8004AB24_4B724);
 
 INCLUDE_ASM("asm/nonmatchings/4ABB0", func_8004AC60_4B860);
 
+INCLUDE_RODATA("asm/nonmatchings/4ABB0", D_800D26E8_D32E8);
+
+INCLUDE_RODATA("asm/nonmatchings/4ABB0", D_800D2700_D3300);
+
 INCLUDE_ASM("asm/nonmatchings/4ABB0", func_8004AD34_4B934);
 
 INCLUDE_ASM("asm/nonmatchings/4ABB0", func_8004B214_4BE14);

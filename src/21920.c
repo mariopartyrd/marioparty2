@@ -46,6 +46,8 @@ INCLUDE_ASM("asm/nonmatchings/21920", func_80023B7C_2477C);
 
 INCLUDE_ASM("asm/nonmatchings/21920", func_80023D74_24974);
 
+INCLUDE_RODATA("asm/nonmatchings/21920", D_800D20F8_D2CF8);
+
 INCLUDE_ASM("asm/nonmatchings/21920", func_80023DAC_249AC);
 
 INCLUDE_ASM("asm/nonmatchings/21920", func_800240C8_24CC8);
@@ -80,7 +82,41 @@ INCLUDE_ASM("asm/nonmatchings/21920", func_8002523C_25E3C);
 
 INCLUDE_ASM("asm/nonmatchings/21920", func_8002529C_25E9C);
 
+INCLUDE_RODATA("asm/nonmatchings/21920", D_800D2110_D2D10);
+
+INCLUDE_RODATA("asm/nonmatchings/21920", D_800D211C_D2D1C);
+
+INCLUDE_RODATA("asm/nonmatchings/21920", D_800D2128_D2D28);
+
+INCLUDE_RODATA("asm/nonmatchings/21920", D_800D2134_D2D34);
+
+INCLUDE_RODATA("asm/nonmatchings/21920", D_800D2140_D2D40);
+
+INCLUDE_RODATA("asm/nonmatchings/21920", D_800D214C_D2D4C);
+
+INCLUDE_RODATA("asm/nonmatchings/21920", D_800D2158_D2D58);
+
+INCLUDE_RODATA("asm/nonmatchings/21920", D_800D2164_D2D64);
+
+INCLUDE_RODATA("asm/nonmatchings/21920", D_800D2170_D2D70);
+
+INCLUDE_RODATA("asm/nonmatchings/21920", D_800D217C_D2D7C);
+
+INCLUDE_RODATA("asm/nonmatchings/21920", D_800D2188_D2D88);
+
+INCLUDE_RODATA("asm/nonmatchings/21920", D_800D2194_D2D94);
+
 INCLUDE_ASM("asm/nonmatchings/21920", func_800252C4_25EC4);
+
+INCLUDE_RODATA("asm/nonmatchings/21920", D_800D21B8_D2DB8);
+
+INCLUDE_RODATA("asm/nonmatchings/21920", D_800D21C4_D2DC4);
+
+INCLUDE_RODATA("asm/nonmatchings/21920", D_800D21D0_D2DD0);
+
+INCLUDE_RODATA("asm/nonmatchings/21920", D_800D21DC_D2DDC);
+
+INCLUDE_RODATA("asm/nonmatchings/21920", D_800D21E8_D2DE8);
 
 INCLUDE_ASM("asm/nonmatchings/21920", func_80025384_25F84);
 

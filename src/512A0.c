@@ -2,6 +2,18 @@
 
 INCLUDE_ASM("asm/nonmatchings/512A0", func_800506A0_512A0);
 
+INCLUDE_RODATA("asm/nonmatchings/512A0", D_800D2D38_D3938);
+
+INCLUDE_RODATA("asm/nonmatchings/512A0", D_800D2D4C_D394C);
+
+INCLUDE_RODATA("asm/nonmatchings/512A0", D_800D2D5C_D395C);
+
+INCLUDE_RODATA("asm/nonmatchings/512A0", D_800D2D6C_D396C);
+
+INCLUDE_RODATA("asm/nonmatchings/512A0", D_800D2D84_D3984);
+
+INCLUDE_RODATA("asm/nonmatchings/512A0", D_800D2D98_D3998);
+
 INCLUDE_ASM("asm/nonmatchings/512A0", func_8005070C_5130C);
 
 INCLUDE_ASM("asm/nonmatchings/512A0", func_80050860_51460);

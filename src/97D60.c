@@ -54,6 +54,10 @@ INCLUDE_ASM("asm/nonmatchings/97D60", func_80098478_99078);
 
 INCLUDE_ASM("asm/nonmatchings/97D60", func_80098490_99090);
 
+INCLUDE_RODATA("asm/nonmatchings/97D60", D_800D3AA0_D46A0);
+
+INCLUDE_RODATA("asm/nonmatchings/97D60", D_800D3AE0_D46E0);
+
 INCLUDE_ASM("asm/nonmatchings/97D60", func_800984A0_990A0);
 
 INCLUDE_ASM("asm/nonmatchings/97D60", func_80098650_99250);
