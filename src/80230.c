@@ -10,7 +10,7 @@ INCLUDE_ASM("asm/nonmatchings/80230", SprKill);
 
 INCLUDE_ASM("asm/nonmatchings/80230", SprClose);
 
-INCLUDE_ASM("asm/nonmatchings/80230", SprCreate);
+INCLUDE_ASM("asm/nonmatchings/80230", HuSprGrpCreate);
 
 INCLUDE_ASM("asm/nonmatchings/80230", func_8007FBB4_807B4);
 
@@ -38,7 +38,7 @@ INCLUDE_ASM("asm/nonmatchings/80230", SprExec);
 
 INCLUDE_ASM("asm/nonmatchings/80230", SprLayerHook);
 
-INCLUDE_ASM("asm/nonmatchings/80230", SprPosSet);
+INCLUDE_ASM("asm/nonmatchings/80230", HuSprPosSet);
 
 INCLUDE_ASM("asm/nonmatchings/80230", func_80081B28_82728);
 
@@ -50,7 +50,7 @@ INCLUDE_ASM("asm/nonmatchings/80230", SprPosPerspectiveSet);
 
 INCLUDE_ASM("asm/nonmatchings/80230", SprBankSet);
 
-INCLUDE_ASM("asm/nonmatchings/80230", SprAnimSet);
+INCLUDE_ASM("asm/nonmatchings/80230", HuSprAnimSet);
 
 INCLUDE_ASM("asm/nonmatchings/80230", func_8008221C_82E1C);
 
@@ -62,15 +62,15 @@ INCLUDE_ASM("asm/nonmatchings/80230", SprAnimGet);
 
 INCLUDE_ASM("asm/nonmatchings/80230", func_80082314_82F14);
 
-INCLUDE_ASM("asm/nonmatchings/80230", SprScaleSet);
+INCLUDE_ASM("asm/nonmatchings/80230", HuSprScaleSet);
 
-INCLUDE_ASM("asm/nonmatchings/80230", SprPrioSet);
+INCLUDE_ASM("asm/nonmatchings/80230", HuSprPriSet);
 
 INCLUDE_ASM("asm/nonmatchings/80230", SprRotSet);
 
-INCLUDE_ASM("asm/nonmatchings/80230", SprAttrReset);
+INCLUDE_ASM("asm/nonmatchings/80230", HuSprAttrReset);
 
-INCLUDE_ASM("asm/nonmatchings/80230", SprAttrSet);
+INCLUDE_ASM("asm/nonmatchings/80230", HuSprAttrSet);
 
 INCLUDE_ASM("asm/nonmatchings/80230", func_80082450_83050);
 

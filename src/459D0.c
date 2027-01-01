@@ -1,5 +1,6 @@
 #include "common.h"
 #include "game/malloc.h"
+#include "5E830.h"
 
 //matches EE3B0.c in mp3
 
@@ -25,8 +26,6 @@ void func_80044DD0_459D0(u16 arg0, u16 arg1, char *arg2, u8 arg3, u8 arg4) {
 }
 
 static void func_80044E50_45A50(void) {
-    s16 temp_v0;
-    s16 temp_v0_2;
     UnkData *temp_s0;
 
     temp_s0 = HuPrcCurrentGet()->user_data;

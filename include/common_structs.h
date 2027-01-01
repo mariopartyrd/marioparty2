@@ -165,6 +165,16 @@ typedef struct GW_PLAYER {
 } GW_PLAYER __attribute__((aligned(4))); //sizeof 0x34
 //P1 800FD2C0, P2 800FD2F4, P3 800FD328, P4 800FD35C
 
+typedef struct {
+    /* 0x00 */ u8 strIdx;
+    /* 0x01 */ u8 unk_01;
+    /* 0x02 */ s16 y;
+    /* 0x04 */ omObjData* unk_04;
+    /* 0x08 */ s16 winId;
+    /* 0x0C */ char *buf;
+    /* 0x10 */ char* unk_10;
+} StrWindow; //sizeof 0x14
+
 typedef struct SpriteStuff {
     /* 0x00 */ s8 unk_00;
     /* 0x01 */ s8 unk1;                             /* inferred */
@@ -192,8 +202,8 @@ typedef struct SpriteStuff {
 } SpriteStuff;                                      /* size = 0x48 */
 
 typedef struct Vec2f {
-    f32 unk_00; //f32?
-    f32 unk_04; //f32?
+    f32 x; //f32?
+    f32 y; //f32?
 } Vec2f; //sizeof 0x8
 
 typedef struct RectF {

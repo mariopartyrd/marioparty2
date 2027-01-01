@@ -22,7 +22,7 @@ void func_801028A4_297934_name_3D(void) {
 }
 
 void func_801028CC_29795C_name_3D(void) {
-    s32 temp_s0;
+    StrWindow* temp_s0;
 
     func_80088640_89240();
     InitFadeIn(0xFF, 8);

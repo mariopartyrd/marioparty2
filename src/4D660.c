@@ -1,10 +1,88 @@
 #include "common.h"
+#include "game/malloc.h"
 
-INCLUDE_ASM("asm/nonmatchings/4D660", func_8004CA60_4D660);
+//matches F5B90.c in mp3
 
-INCLUDE_ASM("asm/nonmatchings/4D660", func_8004CBDC_4D7DC);
+typedef struct {
+    /* 0x00 */ char *str;
+    /* 0x04 */ s16 len;
+} StrTableEntry; // size 0x08
 
-INCLUDE_ASM("asm/nonmatchings/4D660", func_8004CC14_4D814);
+typedef struct {
+    /* 0x00 */ s8 unk_00;
+    /* 0x01 */ u8 unk_01;
+} UnkF8C60;
+
+void func_8004CBDC_4D7DC(StrWindow *arg0);
+void func_8004CA60_4D660(StrWindow *arg0);
+s16 func_800888A8_894A8(s16, s16, s16, s32, s32, s32);
+void func_800890CC_89CCC(s16, char *, s32, s32);
+void func_80089284_89E84(s16, s32, s32);
+void func_80089308_89F08(s16, char*, s32);
+void func_80089A48_8A648(s16, s32);
+void func_80089A7C_8A67C(s16, s32);
+void func_80089B2C_8A72C(s16, s32);
+void func_8008D4DC_8E0DC(char *, char *);
+void func_8008CCA8_8D8A8(s16);
+
+extern u8 D_80102720_103320;
+extern UnkF8C60 D_800F8C60;
+extern StrTableEntry D_800CBDF0_CC9F0[];
+extern StrTableEntry D_800CBE90_CCA90[];
+extern StrTableEntry D_800CBF30_CCB30[];
+extern StrTableEntry D_800CBF98_CCB98[];
+
+void func_8004CA60_4D660(StrWindow *arg0) {
+    StrTableEntry *entry;
+
+    switch (D_800F8C60.unk_01) {
+        default:
+        case 1:
+            entry = &D_800CBDF0_CC9F0[arg0->strIdx];
+            break;
+        case 2:
+            entry = &D_800CBE90_CCA90[arg0->strIdx];
+            break;
+        case 3:
+            entry = &D_800CBF30_CCB30[arg0->strIdx];
+            break;
+        case 4:
+            entry = &D_800CBF98_CCB98[arg0->strIdx];
+            break;
+    }
+
+    arg0->winId = func_800888A8_894A8(160 - (entry->len * 11 + 16) / 2, arg0->y, entry->len * 11 + 16, 20, 0, 0);
+    if (arg0->unk_10 != 0) {
+        func_80089308_89F08(arg0->winId, arg0->unk_10, 0);
+    }
+    
+    func_80089A7C_8A67C(arg0->winId, 5);
+    func_80089B2C_8A72C(arg0->winId, 0);
+
+    arg0->buf = HuMemMemoryAllocTemp(entry->len * 2 + 1);
+    func_8008D4DC_8E0DC(arg0->buf, entry->str);
+    func_80089A48_8A648(arg0->winId, 0);
+    func_80089284_89E84(arg0->winId, 0, 0x20000);
+    func_800890CC_89CCC(arg0->winId, arg0->buf, -1, -1);
+}
+
+void func_8004CBDC_4D7DC(StrWindow* arg0) {
+    func_8008CCA8_8D8A8(arg0->winId);
+    HuMemMemoryFreeTemp(arg0->buf);
+    arg0->winId = -1;
+}
+
+static void func_8004CC14_4D814(omObjData *arg0) {
+    StrWindow *temp_a0 = (StrWindow *)arg0->data;
+    
+    if ((temp_a0->unk_01 == 1) && (D_80102720_103320 != 0)) {
+        if (temp_a0->winId >= 0) {
+            func_8004CBDC_4D7DC(temp_a0);
+        }
+    } else if (temp_a0->winId < 0) {
+        func_8004CA60_4D660(temp_a0);
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/4D660", D_800D2830_D3430);
 
@@ -116,9 +194,40 @@ INCLUDE_RODATA("asm/nonmatchings/4D660", D_800D2C78_D3878);
 
 INCLUDE_RODATA("asm/nonmatchings/4D660", D_800D2C8C_D388C);
 
-INCLUDE_RODATA("asm/nonmatchings/4D660", D_800D2CA0_D38A0);
+//INCLUDE_RODATA("asm/nonmatchings/4D660", D_800D2CA0_D38A0);
 
-INCLUDE_ASM("asm/nonmatchings/4D660", func_8004CC7C_4D87C);
+extern s16 D_8010002A_100C2A;
+
+StrWindow *func_8004CC7C_4D87C(s16 arg0, s16 arg1, u8 arg2) {
+    StrWindow *temp_v0;
+    char *temp_v0_3;
+    omObjData *temp_v0_2;
+
+    if (GwSystem.current_player_index == MB_MAX_PLAYERS) {
+        return NULL;
+    }
+
+    temp_v0 = HuMemMemoryAllocTemp(sizeof(StrWindow));
+    if (temp_v0 != NULL) {
+        temp_v0->strIdx = arg0;
+        temp_v0->y = arg1;
+        temp_v0->unk_01 = arg2;
+        temp_v0_2 = omAddObj(0x100, 0, 0, -1, func_8004CC14_4D814);
+        temp_v0->unk_04 = temp_v0_2;
+        temp_v0_2->data = temp_v0;
+        omSetStatBit(temp_v0->unk_04, 0x80);
+        temp_v0->winId = -1;
+        if (arg0 != 6) {
+            temp_v0->unk_10 = NULL;
+        } else {
+            temp_v0_3 = HuMemMemoryAllocTemp(8);
+            temp_v0->unk_10 = temp_v0_3;
+            sprintf(temp_v0_3, "\x03%2d\x08", D_8010002A_100C2A);
+            return temp_v0;
+        }
+    }
+    return temp_v0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/4D660", func_8004CD70_4D970);
 

@@ -16,12 +16,12 @@ typedef struct {
 } BoardPlayer;
 
 s16 SprAnimRead(void*);
-s32 SprAnimSet(s16, s16, s16, s32);
-s32 SprPosSet(s16, s16, s16, s16);
-s32 SprPrioSet(s16, s16, s32);
-s32 SprScaleSet(s16, s32, f32, f32);
-void SprAttrReset(s16, s16, u16);
-void SprAttrSet(s16, s16, u32);
+s32 HuSprAnimSet(s16, s16, s16, s32);
+s32 HuSprPosSet(s16, s16, s16, s16);
+s32 HuSprPriSet(s16, s16, s32);
+s32 HuSprScaleSet(s16, s32, f32, f32);
+void HuSprAttrReset(s16, s16, u16);
+void HuSprAttrSet(s16, s16, u32);
 s32 _CheckFlag(s32);
 s32 func_8005B518_5C118(s16, s32);
 s32 func_8005C6DC_5D2DC(GW_PLAYER*, s16);
@@ -363,32 +363,32 @@ s32 func_8005CAD0_5D6D0(s32 arg0) {
             boardPlayer1->unk_0C[4] = SprAnimRead(mainFSData);
             DataClose(mainFSData);
         }
-        SprAnimSet(boardPlayer1->unk_0A, i, boardPlayer1->unk_0C[0], 0);
-        SprPrioSet(boardPlayer1->unk_0A, i, 8);
-        SprAttrSet(boardPlayer1->unk_0A, i, 0x1000U);
-        SprPosSet(boardPlayer1->unk_0A, i, D_800CC7B4_CD3B4[i], D_800CC7BC_CD3BC[i]);
+        HuSprAnimSet(boardPlayer1->unk_0A, i, boardPlayer1->unk_0C[0], 0);
+        HuSprPriSet(boardPlayer1->unk_0A, i, 8);
+        HuSprAttrSet(boardPlayer1->unk_0A, i, 0x1000U);
+        HuSprPosSet(boardPlayer1->unk_0A, i, D_800CC7B4_CD3B4[i], D_800CC7BC_CD3BC[i]);
         func_80082450_83050(boardPlayer1->unk_0A, i, 0, 0, 0xFF);
-        SprAnimSet(boardPlayer1->unk_0A, i + 4, boardPlayer1->unk_0C[4], 0);
-        SprPrioSet(boardPlayer1->unk_0A, i + 4, 8);
-        SprAttrSet(boardPlayer1->unk_0A, i + 4, 0x1000U);
-        SprPosSet(boardPlayer1->unk_0A, i + 4, D_800CC7B4_CD3B4[i], D_800CC7BC_CD3BC[i]);
+        HuSprAnimSet(boardPlayer1->unk_0A, i + 4, boardPlayer1->unk_0C[4], 0);
+        HuSprPriSet(boardPlayer1->unk_0A, i + 4, 8);
+        HuSprAttrSet(boardPlayer1->unk_0A, i + 4, 0x1000U);
+        HuSprPosSet(boardPlayer1->unk_0A, i + 4, D_800CC7B4_CD3B4[i], D_800CC7BC_CD3BC[i]);
     }
     boardPlayer2 = func_8005E688_5F288(8, 0);
     for (i = 0; i < 4; i++) {
         tempBoardPlayer = MBPlayerGet(i);
         mainFSData = DataRead(D_800CC754_CD354[tempBoardPlayer->character]);
         boardPlayer2->unk_0C[i] = SprAnimRead(mainFSData);
-        SprAnimSet(boardPlayer2->unk_0A, i, boardPlayer2->unk_0C[i], 0);
-        SprPrioSet(boardPlayer2->unk_0A, i, 7);
-        SprAttrSet(boardPlayer2->unk_0A, i, 0x1000U);
-        SprPosSet(boardPlayer2->unk_0A, i, D_800CC7B4_CD3B4[i], D_800CC7BC_CD3BC[i] - 0x17);
+        HuSprAnimSet(boardPlayer2->unk_0A, i, boardPlayer2->unk_0C[i], 0);
+        HuSprPriSet(boardPlayer2->unk_0A, i, 7);
+        HuSprAttrSet(boardPlayer2->unk_0A, i, 0x1000U);
+        HuSprPosSet(boardPlayer2->unk_0A, i, D_800CC7B4_CD3B4[i], D_800CC7BC_CD3BC[i] - 0x17);
         DataClose(mainFSData);
         mainFSData = DataRead(D_800CC76C_CD36C[tempBoardPlayer->character]);
         boardPlayer2->unk_0C[i + 4] = SprAnimRead(mainFSData);
-        SprAnimSet(boardPlayer2->unk_0A, i + 4, boardPlayer2->unk_0C[i + 4], 0);
-        SprPrioSet(boardPlayer2->unk_0A, i + 4, 7);
-        SprAttrSet(boardPlayer2->unk_0A, i + 4, 0x1000U);
-        SprPosSet(boardPlayer2->unk_0A, i + 4, D_800CC7B4_CD3B4[i], D_800CC7BC_CD3BC[i] - 7);
+        HuSprAnimSet(boardPlayer2->unk_0A, i + 4, boardPlayer2->unk_0C[i + 4], 0);
+        HuSprPriSet(boardPlayer2->unk_0A, i + 4, 7);
+        HuSprAttrSet(boardPlayer2->unk_0A, i + 4, 0x1000U);
+        HuSprPosSet(boardPlayer2->unk_0A, i + 4, D_800CC7B4_CD3B4[i], D_800CC7BC_CD3BC[i] - 7);
         DataClose(mainFSData);
     }
     boardPlayer3 = func_8005E688_5F288(8, 0);
@@ -399,41 +399,41 @@ s32 func_8005CAD0_5D6D0(s32 arg0) {
     }
     for (i = 0; i < 4; i++) {
         if (MBPlayerComCheck(i) != 0) {
-            SprAnimSet(boardPlayer3->unk_0A, i, boardPlayer3->unk_0C[D_800CC7AC_CD3AC[GwPlayer[i].cpu_difficulty2 * 2]], 0);
-            SprAnimSet(boardPlayer3->unk_0A, (i + 4), boardPlayer3->unk_0C[D_800CC7AC_CD3AC[(GwPlayer[i].cpu_difficulty2 * 2) + 1]], 0);
-            SprPosSet(boardPlayer3->unk_0A, i, D_800CC7B4_CD3B4[i], D_800CC7BC_CD3BC[i] + 8);
+            HuSprAnimSet(boardPlayer3->unk_0A, i, boardPlayer3->unk_0C[D_800CC7AC_CD3AC[GwPlayer[i].cpu_difficulty2 * 2]], 0);
+            HuSprAnimSet(boardPlayer3->unk_0A, (i + 4), boardPlayer3->unk_0C[D_800CC7AC_CD3AC[(GwPlayer[i].cpu_difficulty2 * 2) + 1]], 0);
+            HuSprPosSet(boardPlayer3->unk_0A, i, D_800CC7B4_CD3B4[i], D_800CC7BC_CD3BC[i] + 8);
         } else {
-            SprAnimSet(boardPlayer3->unk_0A, i, boardPlayer3->unk_0C[D_800CC7A4_CD3A4[GwPlayer[i].port * 2]], 0);
-            SprAnimSet(boardPlayer3->unk_0A, i + 4, boardPlayer3->unk_0C[D_800CC7A4_CD3A4[GwPlayer[i].port * 2]], 0);
-            SprPosSet(boardPlayer3->unk_0A, i, D_800CC7B4_CD3B4[i], D_800CC7BC_CD3BC[i] + 0x10);
-            SprAttrSet(boardPlayer3->unk_0A, i + 4, 0x8000U);
+            HuSprAnimSet(boardPlayer3->unk_0A, i, boardPlayer3->unk_0C[D_800CC7A4_CD3A4[GwPlayer[i].port * 2]], 0);
+            HuSprAnimSet(boardPlayer3->unk_0A, i + 4, boardPlayer3->unk_0C[D_800CC7A4_CD3A4[GwPlayer[i].port * 2]], 0);
+            HuSprPosSet(boardPlayer3->unk_0A, i, D_800CC7B4_CD3B4[i], D_800CC7BC_CD3BC[i] + 0x10);
+            HuSprAttrSet(boardPlayer3->unk_0A, i + 4, 0x8000U);
         }
-        SprPrioSet(boardPlayer3->unk_0A, i, 7);
-        SprAttrSet(boardPlayer3->unk_0A, i, 0x01001000U);
-        SprPrioSet(boardPlayer3->unk_0A, i + 4, 7);
-        SprAttrSet(boardPlayer3->unk_0A, i + 4, 0x01001000U);
-        SprPosSet(boardPlayer3->unk_0A, i + 4, D_800CC7B4_CD3B4[i], D_800CC7BC_CD3BC[i] + 0x18);
+        HuSprPriSet(boardPlayer3->unk_0A, i, 7);
+        HuSprAttrSet(boardPlayer3->unk_0A, i, 0x01001000U);
+        HuSprPriSet(boardPlayer3->unk_0A, i + 4, 7);
+        HuSprAttrSet(boardPlayer3->unk_0A, i + 4, 0x01001000U);
+        HuSprPosSet(boardPlayer3->unk_0A, i + 4, D_800CC7B4_CD3B4[i], D_800CC7BC_CD3BC[i] + 0x18);
     }
     boardPlayer4 = func_8005E688_5F288(3, 0);
     mainFSData = DataRead(0xA001B);
     boardPlayer4->unk_0C[0] = SprAnimRead(mainFSData);
-    SprAnimSet(boardPlayer4->unk_0A, 0, boardPlayer4->unk_0C[0], 0);
-    SprAttrSet(boardPlayer4->unk_0A, 0, 0x1808U);
-    SprPrioSet(boardPlayer4->unk_0A, 0, 8);
-    SprScaleSet(boardPlayer4->unk_0A, 0, 0.5f, 0.5f);
+    HuSprAnimSet(boardPlayer4->unk_0A, 0, boardPlayer4->unk_0C[0], 0);
+    HuSprAttrSet(boardPlayer4->unk_0A, 0, 0x1808U);
+    HuSprPriSet(boardPlayer4->unk_0A, 0, 8);
+    HuSprScaleSet(boardPlayer4->unk_0A, 0, 0.5f, 0.5f);
     DataClose(mainFSData);
     mainFSData = DataRead(0xA01DF);
     boardPlayer4->unk_0C[1] = SprAnimRead(mainFSData);
-    SprAnimSet(boardPlayer4->unk_0A, 1, boardPlayer4->unk_0C[1], 0);
-    SprAttrSet(boardPlayer4->unk_0A, 1, 0x9808U);
-    SprPrioSet(boardPlayer4->unk_0A, 1, 8);
+    HuSprAnimSet(boardPlayer4->unk_0A, 1, boardPlayer4->unk_0C[1], 0);
+    HuSprAttrSet(boardPlayer4->unk_0A, 1, 0x9808U);
+    HuSprPriSet(boardPlayer4->unk_0A, 1, 8);
     func_800824B4_830B4(boardPlayer4->unk_0A, 1, 0xFF, 0, 0, 0x80);
     DataClose(mainFSData);
     mainFSData = DataRead(0xA01DE);
     boardPlayer4->unk_0C[2] = SprAnimRead(mainFSData);
-    SprAnimSet(boardPlayer4->unk_0A, 2, boardPlayer4->unk_0C[2], 0);
-    SprAttrSet(boardPlayer4->unk_0A, 2, 0x9808U);
-    SprPrioSet(boardPlayer4->unk_0A, 2, 8);
+    HuSprAnimSet(boardPlayer4->unk_0A, 2, boardPlayer4->unk_0C[2], 0);
+    HuSprAttrSet(boardPlayer4->unk_0A, 2, 0x9808U);
+    HuSprPriSet(boardPlayer4->unk_0A, 2, 8);
     func_800824B4_830B4(boardPlayer4->unk_0A, 2, 0xFF, 0, 0, 0x80);
     DataClose(mainFSData);
     func_8005C8AC_5D4AC(boardPlayer4, sp1E);
@@ -518,14 +518,14 @@ s32 func_8005CAD0_5D6D0(s32 arg0) {
                 if (i >= 0) {
                     func_8005C6DC_5D2DC(tempBoardPlayer, i);
                     if (MBPlayerComCheck(sp1E) != 0) {
-                        SprAnimSet(boardPlayer3->unk_0A, sp1E, boardPlayer3->unk_0C[D_800CC7AC_CD3AC[GwPlayer[(s16)sp1E].cpu_difficulty2 * 2]], 0);
-                        SprAnimSet(boardPlayer3->unk_0A, sp1E + 4, boardPlayer3->unk_0C[D_800CC7AC_CD3AC[(GwPlayer[(s16)sp1E].cpu_difficulty2) * 2 + 1]], 0);
-                        SprPosSet(boardPlayer3->unk_0A, sp1E, D_800CC7B4_CD3B4[(s16)sp1E], D_800CC7BC_CD3BC[(s16)sp1E] + 8);
-                        SprAttrReset(boardPlayer3->unk_0A, sp1E + 4, 0x8000U);
+                        HuSprAnimSet(boardPlayer3->unk_0A, sp1E, boardPlayer3->unk_0C[D_800CC7AC_CD3AC[GwPlayer[(s16)sp1E].cpu_difficulty2 * 2]], 0);
+                        HuSprAnimSet(boardPlayer3->unk_0A, sp1E + 4, boardPlayer3->unk_0C[D_800CC7AC_CD3AC[(GwPlayer[(s16)sp1E].cpu_difficulty2) * 2 + 1]], 0);
+                        HuSprPosSet(boardPlayer3->unk_0A, sp1E, D_800CC7B4_CD3B4[(s16)sp1E], D_800CC7BC_CD3BC[(s16)sp1E] + 8);
+                        HuSprAttrReset(boardPlayer3->unk_0A, sp1E + 4, 0x8000U);
                     } else {
-                        SprAnimSet(boardPlayer3->unk_0A, sp1E, boardPlayer3->unk_0C[D_800CC7A4_CD3A4[GwPlayer[(s16)sp1E].port * 2]], 0);
-                        SprPosSet(boardPlayer3->unk_0A, sp1E, D_800CC7B4_CD3B4[(s16)sp1E], D_800CC7BC_CD3BC[(s16)sp1E] + 0x10);
-                        SprAttrSet(boardPlayer3->unk_0A, sp1E + 4, 0x8000U);
+                        HuSprAnimSet(boardPlayer3->unk_0A, sp1E, boardPlayer3->unk_0C[D_800CC7A4_CD3A4[GwPlayer[(s16)sp1E].port * 2]], 0);
+                        HuSprPosSet(boardPlayer3->unk_0A, sp1E, D_800CC7B4_CD3B4[(s16)sp1E], D_800CC7BC_CD3BC[(s16)sp1E] + 0x10);
+                        HuSprAttrSet(boardPlayer3->unk_0A, sp1E + 4, 0x8000U);
                     }
                 }
                 var_v0 = D_800F6098_F6C98[arg0];
