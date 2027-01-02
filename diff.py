@@ -261,12 +261,11 @@ import time
 
 MISSING_PREREQUISITES = (
     "Missing prerequisite python module {}. "
-    "Run `python3 -m pip install --user colorama ansiwrap watchdog python-Levenshtein cxxfilt` to install prerequisites (cxxfilt only needed with --source)."
+    "Run `python3 -m pip install colorama watchdog python-Levenshtein cxxfilt` to install prerequisites (cxxfilt only needed with --source)."
 )
 
 try:
     from colorama import Fore, Style, Back  # type: ignore
-    import ansiwrap  # type: ignore
     import watchdog  # type: ignore
 except ModuleNotFoundError as e:
     fail(MISSING_PREREQUISITES.format(e.name))
@@ -580,9 +579,17 @@ def dump_binary() -> Tuple[str, ObjdumpCommand, ObjdumpCommand]:
     )
 
 
+re_ansi_escape = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
+
+
+def ansi_len(s: str) -> int:
+    """Like len(s), but ignoring ANSI color codes."""
+    return len(re_ansi_escape.sub("", s))
+
+
 def ansi_ljust(s: str, width: int) -> str:
     """Like s.ljust(width), but accounting for ANSI colors."""
-    needed: int = width - ansiwrap.ansilen(s)
+    needed: int = width - ansi_len(s)
     if needed > 0:
         return s + " " * needed
     else:
@@ -850,11 +857,9 @@ class DifferenceNormalizerAArch64(DifferenceNormalizer):
     def _normalize_adrp_differences(self, mnemonic: str, row: str) -> str:
         """Identifies ADRP + LDR/ADD pairs that are used to access the GOT and
         suppresses any immediate differences.
-
         Whenever an ADRP is seen, the destination register is added to the set of registers
         that are part of an ADRP + LDR/ADD pair. Registers are removed from the set as soon
         as they are used for an LDR or ADD instruction which completes the pair.
-
         This method is somewhat crude but should manage to detect most such pairs.
         """
         row_parts = row.split("\t", 1)

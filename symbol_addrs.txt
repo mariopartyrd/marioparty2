@@ -157,6 +157,12 @@ MBStatusIconSprCreate = 0x8005F2D8; //rom:0x5FED8
 MBStatusNumSprCreate = 0x8005F454; //rom:0x60054
 MBStatusBackSprCreate = 0x8005F604; //rom:0x60204
 
+MBStatusRankSprCreate = 0x8005F6C0; //rom:0x602C0
+MBStatusComSprCreate = 0x8005F784; //rom:0x60384
+MBStatusItemIconSprCreate = 0x8005F86C; //rom:0x6046C
+MBStatusAnimCreate = 0x8005FAB4; //rom:0x606B4
+MBStatusAnimKill = 0x8005FC50; //rom:0x60850
+
 mbStatusData = 0x80101510; //size:0x120
 
 HmfModelObjAttrSet = 0x800298E8; // rom:0x2A4E8

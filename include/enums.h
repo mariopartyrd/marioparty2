@@ -47,4 +47,8 @@ enum CHARACTER_IMAGES {
     CHAR_BATTLE_T = 41,
 };
 
+enum ITEMS {
+    ITEM_NONE = -1
+};
+
 #endif //_ENUMS_H_

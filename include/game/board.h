@@ -3,6 +3,7 @@
 
 #include "ultra64.h"
 #include "game/hvq.h"
+#include "enums.h"
 
 #define MINIGAME_ID(id) ((id) + 1)
 #define MB_MAX_PLAYERS 4

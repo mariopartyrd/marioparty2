@@ -49,7 +49,6 @@ typedef struct UnkResults1 {
 } UnkResults1;
 
 void SprAnimKill(s16);                                 /* extern */
-void SprAnimKill(s16);                                 /* extern */ 
 void func_8006AE14_6BA14(void*);                          /* extern */
 extern char D_80107870_413CD0_Results[]; //? related to killing sprites?
 extern s32 D_801078E4_413D44_Results;

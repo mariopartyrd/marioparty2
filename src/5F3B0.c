@@ -13,9 +13,9 @@ void MBStatusNumUpdate(s32);
 void MBStatusCharSprCreate(s32);
 void MBStatusNumSprCreate(s32);
 void MBStatusBackSprCreate(s32);
-void func_8005F6C0_602C0(s32);
-void func_8005F784_60384(s32);
-void func_8005F86C_6046C(s32);
+void MBStatusRankSprCreate(s32);
+void MBStatusComSprCreate(s32);
+void MBStatusItemIconSprCreate(s32);
 void func_80060034_60C34(s32, s32);
 void func_800600F8_60CF8(s32, s16, s16);
 s32 func_80059FD0_5ABD0(s32);
@@ -48,6 +48,9 @@ void func_80082488_83088(s16, s16, u16);
 void func_8008221C_82E1C(s16, s16, f32);
 void SprRotSet(s16, s16, f32);
 s32 func_80082450_83050(s16, s16, s32, s32, s32);
+void SprAnimKill(s16);
+void SprKill(s16); 
+s16 func_80062CCC_638CC(void);
 
 extern s16 D_800CCAD4_CD6D4[][2];
 extern s16 D_800CCB04_CD704[][2];
@@ -63,6 +66,17 @@ extern s8 D_800FDC9C_FE89C;
 extern BoardStatus mbStatusData[];
 extern Unk D_800CC99C_CD59C[];
 extern omObjData* D_800E1D48_E2948[];
+extern s16 D_800E1D38_E2938;
+extern s16 D_800E1D3A_E293A;
+extern s16 D_800E1D3C_E293C;
+extern s16 D_800CC998_CD598;
+extern s16 D_800CC99A_CD59A;
+extern s32 D_800CCB9C_CD79C[];
+extern s16 D_800F8CE4_F98E4;
+extern s32 D_800CCB84_CD784[];
+extern Process* D_800E1D20_E2920;
+extern s16 D_800E1D40_E2940;
+extern f32 D_800E1D44_E2944;
 
 #define HUNDREDS 0
 #define TENS 1
@@ -339,19 +353,127 @@ void MBStatusBackSprCreate(s32 arg0) {
     HuSprPosSet(temp_v0, 0, 0, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/5F3B0", func_8005F6C0_602C0);
+void MBStatusRankSprCreate(s32 arg0) {
+    s16 temp_s0;
 
-INCLUDE_ASM("asm/nonmatchings/5F3B0", func_8005F784_60384);
+    temp_s0 = mbStatusData[arg0].playerIndex;
+    HuSprAnimSet(temp_s0, 10, D_800E1D38_E2938, 0);
+    func_8008225C_82E5C(temp_s0, 10, 1);
+    func_800822A8_82EA8(temp_s0, 10, 0, 0);
+    HuSprPriSet(temp_s0, 10, ((arg0 * 5) + 0x478F) & 0xFFFF);
+    HuSprAttrSet(temp_s0, 10, 0x1000);
+    HuSprPosSet(temp_s0, 10, D_800CCAD4_CD6D4[10][0], D_800CCAD4_CD6D4[10][1]);
+}
 
-INCLUDE_ASM("asm/nonmatchings/5F3B0", func_8005F86C_6046C);
+void MBStatusComSprCreate(s32 arg0) {
+    s16 temp_s1;
 
-INCLUDE_ASM("asm/nonmatchings/5F3B0", func_8005F954_60554);
+    temp_s1 = mbStatusData[arg0].playerIndex;
+    HuSprAnimSet(temp_s1, 9, D_800E1D3A_E293A, 0);
+    func_8008225C_82E5C(temp_s1, 9, 1);
+    HuSprPriSet(temp_s1, 9, ((arg0 * 5) + 0x478E) & 0xFFFF);
+    HuSprAttrSet(temp_s1, 9, 0x1000);
+    HuSprPosSet(temp_s1, 9, D_800CCAD4_CD6D4[9][0], D_800CCAD4_CD6D4[9][1]);
+    if (!(GwPlayer[arg0].stat & 1)) {
+        HuSprAttrSet(temp_s1, 9, 0x8000);
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/5F3B0", func_8005FA50_60650);
+void MBStatusItemIconSprCreate(s32 arg0) {
+    s16 temp_s1;
 
-INCLUDE_ASM("asm/nonmatchings/5F3B0", func_8005FAB4_606B4);
+    temp_s1 = mbStatusData[arg0].playerIndex;
+    HuSprAnimSet(temp_s1, 11, D_800E1D3C_E293C, 0);
+    func_8008225C_82E5C(temp_s1, 11, 1);
+    HuSprPriSet(temp_s1, 11, ((arg0 * 5) + 0x478E) & 0xFFFF);
+    HuSprAttrSet(temp_s1, 11, 0x1000);
+    HuSprPosSet(temp_s1, 11, D_800CCAD4_CD6D4[11][0], D_800CCAD4_CD6D4[11][1]);
+    if (GwPlayer[arg0].item == ITEM_NONE) {
+        HuSprAttrSet(temp_s1, 11, 0x8000);
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/5F3B0", func_8005FC50_60850);
+void func_8005F954_60554(void) {
+    void* temp_s0;
+
+    if (D_800CC998_CD598 == -1) {
+        D_800CC998_CD598 = HuSprGrpCreate(1, 5);
+    }
+    temp_s0 = DataRead(D_800CCB9C_CD79C[D_800F8CE4_F98E4]);
+    if (D_800CC99A_CD59A == -1) {
+        D_800CC99A_CD59A = SprAnimRead(temp_s0);
+    }
+    DataClose(temp_s0);
+    HuSprAnimSet(D_800CC998_CD598, 0, D_800CC99A_CD59A, 0);
+    func_8008225C_82E5C(D_800CC998_CD598, 0, 1);
+    HuSprPriSet(D_800CC998_CD598, 0, 0x4790);
+    HuSprAttrSet(D_800CC998_CD598, 0, 0x1000);
+    HuSprPosSet(D_800CC998_CD598, 0, 160, 36);
+}
+
+void func_8005FA50_60650(void) {
+    if (D_800CC99A_CD59A != -1) {
+        SprAnimKill(D_800CC99A_CD59A);
+        D_800CC99A_CD59A = -1;
+    }
+    if (D_800CC998_CD598 != -1) {
+        SprKill(D_800CC998_CD598);
+        D_800CC998_CD598 = -1;
+    }
+}
+
+void MBStatusAnimCreate(void) {
+    s32 files[2] = { 0x000A0172, 0x000A0171 };
+    s16* anims = D_800E1D28_E2928;
+    void* data;
+    s32 i;
+
+    data = DataRead(0x000A0166);
+    anims[0] = SprAnimRead(data);
+    DataClose(data);
+
+    for (i = 0; i < MB_MAX_PLAYERS; i++) {
+        data = DataRead(D_800CCB84_CD784[GwPlayer[i].character]);
+        anims[i + 1] = SprAnimRead(data);
+        DataClose(data);
+    }
+
+    for (i = 0; i < 2; i++) {
+        data = DataRead(files[i]);
+        anims[i + 5] = SprAnimRead(data);
+        DataClose(data);
+    }
+
+    data = DataRead(0x000A0168);
+    anims[8] = SprAnimRead(data);
+    DataClose(data);
+
+    data = DataRead(0x000A0169);
+    anims[9] = SprAnimRead(data);
+    DataClose(data);
+
+    data = DataRead(0x000A016A);
+    anims[10] = SprAnimRead(data);
+    DataClose(data);
+}
+
+void MBStatusAnimKill(void) {
+    s16* spriteIDs = D_800E1D28_E2928;
+    s32 i;
+
+    SprAnimKill(spriteIDs[0]);
+    for (i = 0; i < 4; i++) {
+        SprAnimKill(spriteIDs[i + 1]);
+    }
+
+    for (i = 0; i < 2; i++) {
+        SprAnimKill(spriteIDs[i + 5]);
+    }
+
+    SprAnimKill(spriteIDs[8]);
+    SprAnimKill(spriteIDs[9]);
+    SprAnimKill(spriteIDs[10]);
+}
 
 void func_8005FCE8_608E8(s32 arg0) {
     BoardStatus* sprite;
@@ -373,15 +495,33 @@ void func_8005FCE8_608E8(s32 arg0) {
     MBStatusCharSprCreate(arg0);
     MBStatusIconSprCreate(arg0);
     MBStatusNumSprCreate(arg0);
-    func_8005F6C0_602C0(arg0);
-    func_8005F784_60384(arg0);
-    func_8005F86C_6046C(arg0);
+    MBStatusRankSprCreate(arg0);
+    MBStatusComSprCreate(arg0);
+    MBStatusItemIconSprCreate(arg0);
     MBStatusNumUpdate(arg0);
     D_800E1D48_E2948[arg0] = 0;
     sprite->unk_30 = NULL;
 }
 
-INCLUDE_ASM("asm/nonmatchings/5F3B0", func_8005FE10_60A10);
+void func_8005FE10_60A10(void) {
+    Process* temp_v0;
+    s32 i;
+
+    MBStatusAnimCreate();
+    for (i = 0; i < MB_MAX_PLAYERS; i++) {
+        func_8005FCE8_608E8(i);
+    }
+    temp_v0 = omAddPrcObj(MBStatusMain, 0, 0x2000, 0);
+    D_800E1D20_E2920 = temp_v0;
+    omPrcSetStatBit(temp_v0, 0x80);
+    D_800E1D40_E2940 = -1;
+    D_800E1D3E_E293E = -1;
+    D_800CC990_CD590 = -1;
+    D_800CC994_CD594 = -1;
+    if ((GwSystem.current_board_index == 2) && ((func_80062CCC_638CC()) == 0) && (_CheckFlag(0x17) != 0)) {
+        func_8005F954_60554();
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/5F3B0", func_8005FEDC_60ADC);
 
@@ -414,8 +554,6 @@ typedef struct RGB {
 extern s16 D_80105588_shared_board[];
 extern RGB D_8010188C_shared_board[];
 extern s16 D_800E1D3E_E293E;
-extern s16 D_800E1D40_E2940;
-extern f32 D_800E1D44_E2944;
 extern s16 D_800FA604_FB204;
 // extern Vec2f D_800FC9EC_FD5EC;
 extern Vec2f D_801055DC_shared_board;
